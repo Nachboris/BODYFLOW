@@ -1,7 +1,7 @@
 // BodyFlow Service Worker — offline + rappels locaux
 // IMPORTANT : bumper CACHE_VERSION à chaque publication, même si
 // seul index.html change, sinon les anciens caches ne sont pas purgés.
-const CACHE_VERSION = 'bodyflow-v3-2026-12-14-ui';
+const CACHE_VERSION = 'bodyflow-v5-2026-12-15-premium-passe4';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
