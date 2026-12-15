@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#F5F4F0">
@@ -96,18 +96,18 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(-
 
 /* EXERCISE ITEMS */
 .exercise-item{background:var(--white);border-radius:var(--r);margin-bottom:10px;box-shadow:var(--sh);overflow:hidden;transition:opacity .25s}
-.exercise-item.done{opacity:.5}
+.exercise-item.done{opacity:.72}
 .exercise-main{display:flex;align-items:center;padding:16px;gap:12px}
-.ex-check{width:28px;height:28px;border-radius:50%;border:2.5px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .25s;cursor:pointer}
+.ex-check{width:44px;height:44px;background:var(--white);border-radius:50%;border:2.5px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .25s;cursor:pointer}
 .exercise-item.done .ex-check{background:var(--green);border-color:var(--green);color:#fff}
 .ex-info{flex:1;min-width:0;cursor:pointer}
 .ex-name{font-weight:700;font-size:15px;margin-bottom:2px}
 .ex-sets{font-size:12px;color:var(--muted)}
 .ex-prev{font-size:11px;color:var(--green);font-weight:600;margin-top:3px}
 .ex-actions{display:flex;gap:6px;align-items:center;flex-shrink:0}
-.btn-timer{padding:8px 10px;border-radius:50px;border:none;background:var(--blue);color:#fff;font-size:11px;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s;white-space:nowrap}
+.btn-timer{min-height:44px;padding:8px 10px;border-radius:50px;border:none;background:var(--blue);color:#fff;font-size:11px;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s;white-space:nowrap}
 .btn-timer.exercise-timer{background:var(--green)}
-.btn-info{width:30px;height:30px;border-radius:50%;border:2px solid var(--border);background:transparent;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center}
+.btn-info{width:44px;height:44px;border-radius:50%;border:2px solid var(--border);background:transparent;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center}
 
 /* EXERCISE DETAIL */
 .ex-detail{display:none;padding:0 16px 16px;border-top:1px solid var(--border);animation:fadeIn .2s ease}
@@ -123,7 +123,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(-
 .reps-hint{font-size:12px;color:var(--muted);margin-bottom:8px;line-height:1.5}
 .reps-input-row{display:flex;gap:8px}
 .rep-input{flex:1;min-width:0;padding:10px 6px;border-radius:10px;border:2px solid var(--border);font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:700;text-align:center;background:#fff}
-.rep-input:focus{outline:none;border-color:var(--blue)}
+.rep-input:focus{outline:3px solid rgba(46,111,191,.35);border-color:var(--blue)}
 
 /* PROGRESSION BADGE inline */
 .prog-unlock{display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#F59E0B,#D97706);color:#fff;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;margin-top:10px;line-height:1.4}
@@ -235,13 +235,115 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(-
 .toggle::after{content:'';position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .25s;box-shadow:0 1px 4px rgba(0,0,0,.15)}
 .toggle.on::after{left:23px}
 .name-input{width:100%;padding:12px 16px;border-radius:var(--rs);border:2px solid var(--border);font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;background:var(--bg)}
-.name-input:focus{outline:none;border-color:var(--blue)}
+.name-input:focus{outline:3px solid rgba(46,111,191,.35);border-color:var(--blue)}
 
 /* MISC */
 ::-webkit-scrollbar{width:0}
 @keyframes bounceIn{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
 .confetti{position:fixed;width:10px;height:10px;border-radius:2px;animation:confettiFall linear forwards;z-index:500;pointer-events:none}
 @keyframes confettiFall{to{transform:translateY(100vh) rotate(720deg);opacity:0}}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== UI/UX ultra — 14/12/2026 : réduction, lisibilité en effort ===== */
+:root{--bg:#F6F4EE;--white:#FFFEFA;--surface:#FFFEFA;--surface2:#EFECE3;--ink:#1C211C;--text:#1C211C;--muted:#5E6A5E;--border:#E4E0D3;--green:#1E7A4A;--green-soft:#E7F3EA;--coral:#C93A34;--blue:#1A5FAB;--amber-bg:#FEF3C7;--amber-ink:#92400E;--sh:0 1px 2px rgba(28,33,28,.05),0 8px 24px rgba(28,33,28,.05);--sh-lg:0 16px 40px rgba(28,33,28,.14);--r:20px;--rs:14px;--nav:68px}
+body{line-height:1.45;font-variant-numeric:tabular-nums}
+.screen{padding:20px 18px calc(var(--nav) + 28px)}
+.greeting{font-size:23px;letter-spacing:-.01em}
+.date-sub{font-size:13px;margin-bottom:18px}
+.screen-header{font-size:30px;letter-spacing:-.01em;margin-bottom:4px}
+.screen-sub{color:var(--muted);font-size:14px;margin-bottom:20px;line-height:1.5}
+.card{border:1px solid var(--border);box-shadow:var(--sh)}
+.btn{min-height:52px;font-size:16px;letter-spacing:.01em}
+.btn-g{background:var(--green)}
+.hero-card{padding:26px 22px 22px;border-radius:24px;box-shadow:var(--sh-lg)}
+.hero-label{font-size:11px;letter-spacing:.14em}
+.hero-title{font-size:34px;letter-spacing:-.01em;line-height:1.05}
+.hero-sub{font-size:15px;margin-bottom:14px;line-height:1.45}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;position:relative;z-index:1}
+.hero-chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.hero-week{display:flex;gap:6px;margin-bottom:16px;position:relative;z-index:1}
+.hero-day{flex:1;text-align:center;font-size:11px;font-weight:700;color:rgba(255,255,255,.75)}
+.hero-day i{display:block;width:30px;height:30px;line-height:30px;margin:0 auto 4px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);font-style:normal;font-size:12px}
+.hero-day.today i{border-color:#fff;background:rgba(255,255,255,.18);color:#fff}
+.hero-day.done i{background:#fff;color:var(--green);border-color:#fff}
+.hero-day.planned{color:#fff}
+.hero-preview{position:relative;z-index:1;background:rgba(0,0,0,.14);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:12px 14px;margin-bottom:18px;color:#fff}
+.hero-preview:empty{display:none}
+.hero-preview-title{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:8px}
+.hero-ex{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:14px}
+.hero-ex+.hero-ex{border-top:1px solid rgba(255,255,255,.14)}
+.hero-ex b{font-weight:600}.hero-ex span{opacity:.85;white-space:nowrap;font-weight:700}
+#start-btn{width:100%;justify-content:center;min-height:58px;font-size:17px;position:relative;z-index:1;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+#intensity-btn{display:block;margin:12px auto 0!important;background:none!important;border:none!important;text-decoration:underline;text-underline-offset:3px;min-height:44px;position:relative;z-index:1}
+.motive-card,.supp-card{background:var(--surface)!important;color:var(--text);border:1px solid var(--border);box-shadow:var(--sh)}
+.motive-text{color:var(--text)}.motive-icon,.supp-card>div:first-child{background:var(--green-soft);border-radius:14px;width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:24px!important}
+.prog-alert{background:var(--amber-bg);color:var(--amber-ink);border:1px solid #F5D98B}
+.stat-card{border:1px solid var(--border);box-shadow:var(--sh);padding:18px 12px}
+.stat-num{font-size:34px}
+.nav{height:calc(var(--nav) + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px)}
+.ni{font-size:11px;font-weight:600;min-height:56px}
+.ni-icon{width:40px;height:30px;border-radius:999px}
+.ni-icon svg{width:21px;height:21px}
+.ni.active{color:var(--green)}
+.ni.active .ni-icon{background:var(--green-soft);color:var(--green);transform:none}
+.activity-chip,.tab-btn,.ex-sel-btn{min-height:44px}
+.tab-row{position:sticky;top:0;z-index:20;background:var(--bg);padding:8px 0}
+#workout-overlay{padding:18px 16px 110px}
+.workout-header{position:sticky;top:0;z-index:30;background:var(--bg);padding:8px 0 12px;margin-bottom:8px}
+.workout-title{font-size:24px}
+.btn-close{width:48px;height:48px}
+.workout-progress{position:sticky;top:74px;z-index:25;border:1px solid var(--border)}
+.wp-bar{height:10px;border-radius:999px}.wp-fill{border-radius:999px;background:var(--green)}
+#mini-timer{top:150px;z-index:26;border-radius:20px;padding:16px 18px;box-shadow:var(--sh-lg)}
+.mt-time{font-family:'Plus Jakarta Sans',sans-serif;font-size:40px;font-weight:800;letter-spacing:-.02em}
+.mt-skip{min-height:48px;padding:10px 16px;border-radius:999px}
+.exercise-item{border:1.5px solid var(--border);box-shadow:none;margin-bottom:12px;border-radius:20px}
+.exercise-item.current{border-color:var(--green);box-shadow:0 10px 28px rgba(30,122,74,.16)}
+.exercise-item.done{opacity:1;background:var(--green-soft)}
+.exercise-item.done .ex-name{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--muted)}
+.exercise-main{padding:16px 16px 8px;align-items:flex-start}
+.ex-check{width:48px;height:48px;font-size:18px;font-weight:800}
+@keyframes checkPop{0%{transform:scale(.7)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+.exercise-item.done .ex-check{animation:checkPop .22s ease}
+.ex-name{font-size:17px;line-height:1.3}
+.ex-sets{font-size:14px;color:var(--muted);margin-top:3px}
+.ex-prev{font-size:13px;color:var(--green)}
+.ex-actions{flex-direction:column;align-items:stretch}
+.btn-timer{min-height:44px;font-size:12.5px;padding:8px 12px}
+.btn-info{align-self:flex-end}
+.reps-inline{padding:4px 16px 16px 76px}
+.reps-inline .reps-section{margin-top:6px;background:var(--surface2)}
+.exercise-item.done .reps-inline{opacity:.75}
+.rep-input{min-height:50px;font-size:18px;border-radius:12px;background:var(--surface)}
+#finish-btn{position:sticky;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;min-height:60px;font-size:17px;box-shadow:var(--sh-lg);margin-top:16px}
+#finish-btn.locked{background:#EDEBE6;color:#8A877F;opacity:1}
+#finish-btn.partial{background:var(--ink);color:#fff}
+#finish-btn.complete{background:var(--green)}
+.c-title{font-size:36px}.c-emoji{font-size:60px}
+.c-stat{border:1px solid var(--border);box-shadow:var(--sh)}
+#completion-overlay{padding:32px 18px 110px}
+#completion-overlay .btn-dk{position:sticky;bottom:calc(14px + env(safe-area-inset-bottom,0px));min-height:58px;box-shadow:var(--sh-lg)}
+.chart-date,.week-label{font-size:10.5px}
+.day-toggle{min-height:44px}
+.settings-row{border:1px solid var(--border);box-shadow:none;border-radius:16px;min-height:64px}
+.badge{border:1px solid var(--border);box-shadow:none}
+.history-item{border:1px solid var(--border);box-shadow:none;border-radius:16px}
+@media (max-width:380px){.reps-inline{padding-left:16px}.hero-title{font-size:30px}.ex-actions .btn-timer{padding:8px 9px}}
+@media (prefers-color-scheme:dark){
+:root{--bg:#171813;--white:#22231E;--surface:#22231E;--surface2:#2B2C25;--ink:#F2F0E6;--text:#F2F0E6;--muted:#ACA89B;--border:#383A31;--green:#3FA96B;--green-soft:#203528;--blue:#6FA8DC;--coral:#F08A80;--amber-bg:#3A2E14;--amber-ink:#F5D98B;--sh:0 1px 2px rgba(0,0,0,.35);--sh-lg:0 16px 40px rgba(0,0,0,.45)}
+.btn-w{background:#fff;color:#1C211C}.btn-dk{background:#F2F0E6;color:#1C211C}
+.rep-input,.name-input{background:var(--surface2);color:var(--text)}
+#finish-btn.locked{background:#2B2C25;color:#8E8A7D}
+#finish-btn.partial{background:#F2F0E6;color:#1C211C}
+.exercise-item.done{background:#203528}
+}
+
+.challenge-details summary{min-height:48px;display:flex;align-items:center;justify-content:center;background:var(--green-soft);color:var(--green);border-radius:999px;font-weight:800;cursor:pointer;list-style:none}
+.challenge-details summary::-webkit-details-marker{display:none}
+#other-activity-modal{animation:fadeIn .2s ease}
+#other-activity-modal>div{animation:slideUp .24s ease}
+@keyframes slideUp{from{transform:translateY(28px);opacity:.6}to{transform:translateY(0);opacity:1}}
 </style>
 </head>
 <body>
@@ -262,19 +364,23 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(-
     <div class="hero-label" id="hero-label">SÉANCE DU JOUR</div>
     <div class="hero-title" id="hero-title">Séance A</div>
     <div class="hero-sub" id="hero-sub">Full Body Push/Hinge · 6 exercices</div>
+    <div class="hero-meta" id="hero-meta"></div>
+    <div class="hero-week" id="hero-week" aria-label="Ta semaine"></div>
+    <div class="hero-preview" id="hero-preview"></div>
     <button class="btn btn-w" onclick="startWorkout()" id="start-btn">▶ Commencer la séance</button>
+    <button id="intensity-btn" onclick="toggleIntensity()" style="display:none;margin-top:10px;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.55);color:#fff;border-radius:50px;padding:8px 16px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer"></button>
   </div>
 
   <!-- AUTRE ACTIVITÉ button -->
   <div id="other-activity-btn-wrap" style="margin-bottom:12px;display:none">
-    <button class="btn" style="width:100%;justify-content:center;background:var(--white);border:2px solid var(--border);color:var(--text)" onclick="showOtherActivityModal()">🏃 Enregistrer une autre activité</button>
+    <div style="display:flex;gap:10px"><button class="btn" style="flex:1;justify-content:center;background:var(--green-soft);border:1.5px solid var(--green);color:var(--green)" onclick="quickBadminton()">🏸 Badminton fait</button><button class="btn" id="other-activity-btn" style="flex:1;justify-content:center;background:var(--white);border:1.5px solid var(--border);color:var(--text)" onclick="showOtherActivityModal()">Autre activité</button></div>
   </div>
 
   <!-- AUTRE ACTIVITÉ modal -->
-  <div id="other-activity-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:flex-end;justify-content:center">
+  <div id="other-activity-modal" role="dialog" aria-modal="true" aria-label="Enregistrer une autre activité" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:flex-end;justify-content:center">
     <div style="background:var(--white);border-radius:24px 24px 0 0;padding:24px 20px 40px;width:100%;max-width:480px;box-sizing:border-box">
       <div style="font-family:'Fraunces',serif;font-size:22px;font-weight:900;margin-bottom:4px">Autre activité 🏃</div>
-      <div style="font-size:13px;color:var(--muted);margin-bottom:20px">Compte comme une séance complète</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:20px">+100 XP de base en bonus (× multiplicateur de streak) — ne remplace pas la séance</div>
 
       <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px">Sélectionne ou saisis</div>
       <div id="activity-chips" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px">
@@ -290,7 +396,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(-
 
       <input id="activity-custom" type="text" placeholder="Autre activité..." style="width:100%;box-sizing:border-box;border:2px solid var(--border);border-radius:12px;padding:12px 14px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;background:var(--bg);margin-bottom:16px" oninput="onCustomActivityInput(this.value)">
 
-      <button class="btn btn-g" style="width:100%;justify-content:center;margin-bottom:10px" onclick="confirmOtherActivity()">✅ Valider la séance</button>
+      <button class="btn btn-g" style="width:100%;justify-content:center;margin-bottom:10px" onclick="confirmOtherActivity()">Enregistrer le bonus</button>
       <button class="btn" style="width:100%;justify-content:center;background:none;border:none;color:var(--muted)" onclick="hideOtherActivityModal()">Annuler</button>
     </div>
   </div>
@@ -337,9 +443,9 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(-
     <div class="motive-text" id="motive-text"><strong>Prêt ?</strong>C'est ce soir que ça se passe.</div>
   </div>
 
-  <div class="stats-row">
+  <div class="stats-row" id="today-stats">
     <div class="stat-card"><div class="stat-num" id="stat-streak" style="color:var(--coral)">0🔥</div><div class="stat-label">Semaines de suite</div></div>
-    <div class="stat-card"><div class="stat-num" id="stat-total" style="color:var(--blue)">0</div><div class="stat-label">Séances au total</div></div>
+    <div class="stat-card"><div class="stat-num" id="stat-total" style="color:var(--blue)">0</div><div class="stat-label">Séances renfo</div></div>
   </div>
 
   <!-- XP / Level card -->
@@ -394,7 +500,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(-
 
 <!-- PROGRAMME -->
 <div id="screen-programme" class="screen">
-  <div class="screen-header">Programme 💪</div>
+  <div class="screen-header">Programme</div><div class="screen-sub">Deux séances en alternance, à ton rythme. Touche un exercice pour la technique.</div>
   <div class="tab-row">
     <button class="tab-btn active" onclick="showProg('A',this)">Séance A</button>
     <button class="tab-btn" onclick="showProg('B',this)">Séance B</button>
@@ -405,7 +511,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(-
 
 <!-- SUIVI -->
 <div id="screen-suivi" class="screen">
-  <div class="screen-header">Suivi 📊</div>
+  <div class="screen-header">Suivi</div><div class="screen-sub">Ton progrès réel, semaine après semaine — sans pression.</div>
   <div id="challenge-section"></div>
   <div class="card" id="xp-suivi-card" style="margin-bottom:16px">
     <div style="font-family:'Fraunces',serif;font-size:18px;font-weight:900;margin-bottom:4px">XP & Niveaux ⚡</div>
@@ -435,7 +541,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(-
   </div>
   <div class="stats-row">
     <div class="stat-card"><div class="stat-num" id="suivi-streak" style="color:var(--coral)">0🔥</div><div class="stat-label">Streak semaines</div></div>
-    <div class="stat-card"><div class="stat-num" id="suivi-total" style="color:var(--blue)">0</div><div class="stat-label">Total séances</div></div>
+    <div class="stat-card"><div class="stat-num" id="suivi-total" style="color:var(--blue)">0</div><div class="stat-label">Séances renfo</div></div>
   </div>
   <div class="stats-row">
     <div class="stat-card"><div class="stat-num" id="suivi-a" style="color:var(--green)">0</div><div class="stat-label">Séances A</div></div>
@@ -461,10 +567,19 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(-
 
 <!-- SETTINGS -->
 <div id="screen-settings" class="screen">
-  <div class="screen-header">Réglages ⚙️</div>
+  <div class="screen-header">Réglages</div><div class="screen-sub">Ton rythme, tes rappels, tes données.</div>
   <div class="settings-section">
     <div class="settings-title">Mon prénom</div>
     <input class="name-input" id="name-input" placeholder="Boris" oninput="saveName()" maxlength="20">
+  </div>
+  <div class="settings-section">
+    <div class="settings-title">Objectif hebdomadaire</div>
+    <div class="days-grid" id="weekly-goal-grid" style="grid-template-columns:repeat(3,1fr)">
+      <button class="day-toggle goal-toggle" data-goal="1" onclick="setWeeklyGoal(1)">1×/sem.</button>
+      <button class="day-toggle goal-toggle" data-goal="2" onclick="setWeeklyGoal(2)">2×/sem.</button>
+      <button class="day-toggle goal-toggle" data-goal="3" onclick="setWeeklyGoal(3)">3×/sem.</button>
+    </div>
+    <div style="font-size:12px;color:var(--muted);padding-left:4px" id="weekly-goal-hint">Séances de renforcement par semaine. Le badminton et les autres activités sont un bonus (+100 XP de base), jamais exigés.</div>
   </div>
   <div class="settings-section">
     <div class="settings-title">Jours d'entraînement</div>
@@ -477,13 +592,13 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(-
       <button class="day-toggle" data-day="6" onclick="toggleDay(this)">S</button>
       <button class="day-toggle" data-day="0" onclick="toggleDay(this)">D</button>
     </div>
-    <div style="font-size:12px;color:var(--muted);padding-left:4px">2 jours/semaine avec 1 jour de repos entre les deux</div>
+    <div style="font-size:12px;color:var(--muted);padding-left:4px" id="training-days-hint">Jour(s) de séance et de rappel — l'objectif ci-dessus fixe le rythme visé.</div>
   </div>
   <div class="settings-section">
     <div class="settings-title">Heure de rappel</div>
     <div class="settings-row" style="cursor:default">
       <div class="s-left"><div class="s-icon" style="background:#EFF6FF">⏰</div><div><div class="s-label">Notification à</div><div class="s-sub">Les jours d'entraînement sélectionnés</div></div></div>
-      <input type="time" id="notif-time" value="19:00" onchange="saveNotifTime()" style="border:2px solid var(--border);border-radius:8px;padding:6px 10px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:600;background:var(--bg);cursor:pointer">
+      <input type="time" id="notif-time" value="17:30" onchange="saveNotifTime()" style="border:2px solid var(--border);border-radius:8px;padding:6px 10px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:600;background:var(--bg);cursor:pointer">
     </div>
   </div>
   <div class="settings-section">
@@ -502,7 +617,9 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(-
     <div class="settings-title">Export & données</div>
     <div class="settings-row" onclick="recoverFromOldStorage()"><div class="s-left"><div class="s-icon" style="background:#FEF3C7">🔄</div><div><div class="s-label">Récupérer données perdues</div><div class="s-sub">Fusionner depuis une version précédente</div></div></div><span class="s-arrow">↺</span></div>
     <div class="settings-row" onclick="exportICS()"><div class="s-left"><div class="s-icon" style="background:#ECFDF5">📅</div><div><div class="s-label">Exporter .ics</div><div class="s-sub">Importer dans Google Agenda</div></div></div><span class="s-arrow">↓</span></div>
-    <div class="settings-row" onclick="exportData()"><div class="s-left"><div class="s-icon" style="background:#EFF6FF">💾</div><div><div class="s-label">Sauvegarder mes données</div><div class="s-sub">Export JSON de l'historique</div></div></div><span class="s-arrow">↓</span></div>
+    <div class="settings-row" onclick="exportData()"><div class="s-left"><div class="s-icon" style="background:#EFF6FF">💾</div><div><div class="s-label">Sauvegarder mes données</div><div class="s-sub" id="export-sub">Export JSON de l'historique</div></div></div><span class="s-arrow">↓</span></div>
+    <div class="settings-row" onclick="document.getElementById('import-file').click()"><div class="s-left"><div class="s-icon" style="background:#F5F3FF">📥</div><div><div class="s-label">Importer une sauvegarde</div><div class="s-sub">Restaurer ou fusionner un export JSON</div></div></div><span class="s-arrow">↑</span></div>
+    <input type="file" id="import-file" accept="application/json,.json" style="display:none" onchange="importDataFile(this)">
     <div class="settings-row" onclick="resetData()"><div class="s-left"><div class="s-icon" style="background:#FEF2F2">🗑️</div><div><div class="s-label">Réinitialiser</div><div class="s-sub">Effacer tout l'historique</div></div></div><span class="s-arrow">→</span></div>
   </div>
   <div style="text-align:center;color:var(--muted);font-size:12px;padding:20px 0">BodyFlow v1.18 · Pour Boris 💪</div>
@@ -510,10 +627,10 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(-
 
 <!-- NAV -->
 <nav class="nav">
-  <button class="ni active" onclick="showScreen('today',this)"><div class="ni-icon">🏠</div>Aujourd'hui</button>
-  <button class="ni" onclick="showScreen('programme',this)"><div class="ni-icon">📋</div>Programme</button>
-  <button class="ni" onclick="showScreen('suivi',this)"><div class="ni-icon">📊</div>Suivi</button>
-  <button class="ni" onclick="showScreen('settings',this)"><div class="ni-icon">⚙️</div>Réglages</button>
+  <button class="ni active" onclick="showScreen('today',this)"><div class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg></div>Aujourd'hui</button>
+  <button class="ni" onclick="showScreen('programme',this)"><div class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></div>Programme</button>
+  <button class="ni" onclick="showScreen('suivi',this)"><div class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>Suivi</button>
+  <button class="ni" onclick="showScreen('settings',this)"><div class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></div>Réglages</button>
 </nav>
 
 <!-- WORKOUT OVERLAY -->
@@ -529,10 +646,10 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(-
   <div id="mini-timer">
     <div class="mt-info">
       <div class="mt-label" id="mt-label">REPOS</div>
-      <div class="mt-time" id="mt-time">60</div>
+      <div class="mt-time" id="mt-time" role="timer" aria-live="off">60</div>
     </div>
     <div class="mt-bar-wrap"><div class="mt-bar mt-type-rest" id="mt-bar" style="width:100%"></div></div>
-    <button class="mt-skip" onclick="skipTimer()">⏩ Skip</button>
+    <button class="mt-skip" onclick="skipTimer()">Passer</button>
   </div>
 
   <div class="workout-progress">
@@ -757,6 +874,39 @@ const SESSIONS = {
 
 
 // ============================================================
+// RYTHME RÉEL — réglages du patch 13/12/2026
+// ============================================================
+// Objectif hebdomadaire par défaut : 1 séance de renforcement.
+// Réglable dans Réglages (state.weeklyGoal). Le badminton et les
+// autres activités externes rapportent +100 XP en bonus, sans
+// jamais être exigés pour tenir l'objectif ni le défi.
+const WEEKLY_GOAL_DEFAULT = 1;
+// Séances réussies au même palier avant progression automatique.
+// Choix validé par Boris le 13/12/2026 : 2 séances par palier.
+const SESSIONS_PER_TIER = 2;
+function getWeeklyGoal(){
+  const g = parseInt(state && state.weeklyGoal, 10);
+  return Number.isFinite(g) ? Math.min(7, Math.max(1, g)) : WEEKLY_GOAL_DEFAULT;
+}
+// Reprise douce : 2 séries par exercice au lieu de 3-4, mêmes
+// exercices A/B. Par défaut tant qu'aucune séance renfo n'est
+// enregistrée (première séance de reprise), réglable sur l'accueil.
+function getIntensity(){
+  if(state && (state.intensity==='light' || state.intensity==='full')) return state.intensity;
+  // Reste en reprise douce tant que Boris n'a pas choisi explicitement
+  // la séance complète : pas de passage automatique à 3 séries.
+  return 'light';
+}
+function toggleIntensity(){
+  state.intensity = getIntensity()==='light' ? 'full' : 'light';
+  saveState(); updateToday();
+  showToast(state.intensity==='light' ? 'Reprise douce : 2 séries par exercice 🌱' : 'Séance complète 💪');
+}
+function effectiveSets(ex){
+  return (typeof ws!=='undefined' && ws && ws.light) ? Math.min(2, ex.sets) : ex.sets;
+}
+
+// ============================================================
 // PROGRESSION AUTOMATIQUE
 // ============================================================
 const PROGRESSION_CHAINS = {
@@ -804,18 +954,12 @@ function checkProgressionAdvance(sessionType){
     if(currentStep >= chain.length - 1) return; // already maxed
 
     const step = chain[currentStep];
-    const threshold = step.repsTarget; // must hit target 3 sessions in a row
-
-    // Get last 3 sessions of this specific exercise type
     const exHistory = state.repsHistory[ex.id] || [];
-    if(exHistory.length < 3) return;
-    const last3 = exHistory.slice(-3);
-
-    // Check if all 3 sessions hit the target on all recorded sets
-    const allHit = last3.every(session => {
-      const reps = session.reps || [];
-      return reps.length > 0 && reps.every(r => r >= threshold);
-    });
+    if(exHistory.length < SESSIONS_PER_TIER) return;
+    const lastSessions = exHistory.slice(-SESSIONS_PER_TIER);
+    // Strict : toutes les séries du palier, saisies au palier courant.
+    // Une ancienne entrée (palier précédent) ne fait plus remonter.
+    const allHit = lastSessions.every(session => isTierHit(session, step, currentStep));
 
     if(allHit){
       const newStep = currentStep + 1;
@@ -830,6 +974,23 @@ function checkProgressionAdvance(sessionType){
     }
   });
   return advanced;
+}
+
+// Une entrée compte pour le palier seulement si elle a été saisie à
+// ce palier, avec toutes ses séries à la cible. Les entrées héritées
+// sans palier sont étiquetées à la migration (normalizeState).
+function isTierHit(entry, step, stepIdx){
+  if(!entry || entry.step !== stepIdx) return false;
+  const reps = entry.reps || [];
+  return reps.length >= step.sets && reps.slice(0, step.sets).every(r => r >= step.repsTarget);
+}
+function tierHitCount(exId){
+  const chain = PROGRESSION_CHAINS[exId];
+  if(!chain) return 0;
+  const cur = (state.progressionStep && state.progressionStep[exId]) || 0;
+  if(cur >= chain.length - 1) return 0;
+  const hist = state.repsHistory[exId] || [];
+  return hist.slice(-SESSIONS_PER_TIER).filter(e => isTierHit(e, chain[cur], cur)).length;
 }
 
 // Apply current progression step to live SESSIONS object
@@ -849,34 +1010,34 @@ function applyProgressionToSessions(){
 
 
 const BADGE_DEFS=[
-  {id:'first',icon:'🌱',label:'Première séance',desc:'Le voyage de 1000 km commence par un pas.',check:h=>h.length>=1},
-  {id:'five',icon:'⭐',label:'5 séances',desc:'La régularité commence à se construire.',check:h=>h.length>=5},
-  {id:'ten',icon:'🌟',label:'10 séances',desc:'Ton corps commence à vraiment changer.',check:h=>h.length>=10},
-  {id:'twenty',icon:'🏆',label:'20 séances',desc:'Deux mois de discipline. Respect.',check:h=>h.length>=20},
-  {id:'fifty',icon:'💎',label:'50 séances',desc:'Un an de régularité. Niveau élite.',check:h=>h.length>=50},
+  {id:'first',icon:'🌱',label:'Première séance',desc:'Le voyage de 1000 km commence par un pas.',check:h=>h.filter(x=>x.type==='A'||x.type==='B').length>=1},
+  {id:'five',icon:'⭐',label:'5 séances',desc:'La régularité commence à se construire.',check:h=>h.filter(x=>x.type==='A'||x.type==='B').length>=5},
+  {id:'ten',icon:'🌟',label:'10 séances',desc:'Ton corps commence à vraiment changer.',check:h=>h.filter(x=>x.type==='A'||x.type==='B').length>=10},
+  {id:'twenty',icon:'🏆',label:'20 séances',desc:'20 séances au compteur. Respect.',check:h=>h.filter(x=>x.type==='A'||x.type==='B').length>=20},
+  {id:'fifty',icon:'💎',label:'50 séances',desc:'50 séances de régularité. Niveau élite.',check:h=>h.filter(x=>x.type==='A'||x.type==='B').length>=50},
   {id:'bothAB',icon:'⚖️',label:'A & B maîtrisées',desc:'Programme complet bouclé.',check:h=>h.some(x=>x.type==='A')&&h.some(x=>x.type==='B')},
   {id:'streak2',icon:'🔥',label:'2 sem. consécutives',desc:'L\'habitude commence à prendre.',check:()=>computeStreak()>=2},
   {id:'streak4',icon:'🔥🔥',label:'1 mois de suite',desc:'Un mois sans flancher. Solide.',check:()=>computeStreak()>=4},
   {id:'streak8',icon:'🔥🔥🔥',label:'2 mois de suite',desc:'La discipline est devenue naturelle.',check:()=>computeStreak()>=8},
-  {id:'fast',icon:'⚡',label:'Séance < 30 min',desc:'Efficacité maximale.',check:h=>h.some(x=>x.duration>0&&x.duration<30)},
-  {id:'early',icon:'🌅',label:'Lève-tôt',desc:'Séance avant 9h — discipline de haut niveau.',check:h=>h.some(x=>new Date(x.date).getHours()<9)},
-  {id:'consistent',icon:'📅',label:'Régulier',desc:'4 semaines avec au moins 2 séances/sem.',check:h=>{
-    const wks={};h.forEach(s=>{const k=getWeekKey(new Date(s.date));wks[k]=(wks[k]||0)+1;});
-    const consistent=Object.values(wks).filter(v=>v>=2).length;return consistent>=4;
+  {id:'fast',icon:'⚡',label:'Séance < 30 min',desc:'Efficacité maximale.',check:h=>h.some(x=>(x.type==='A'||x.type==='B')&&x.duration>0&&x.duration<30)},
+  {id:'early',icon:'🌅',label:'Lève-tôt',desc:'Séance avant 9h — discipline de haut niveau.',check:h=>h.some(x=>(x.type==='A'||x.type==='B')&&new Date(x.date).getHours()<9)},
+  {id:'consistent',icon:'📅',label:'Régulier',desc:'4 semaines à ton objectif hebdomadaire.',check:h=>{
+    const wks={};h.forEach(s=>{if((s.type==='A'||s.type==='B')&&!s.partial){const k=recordWeekKey(s);wks[k]=(wks[k]||0)+1;}});
+    const consistent=Object.values(wks).filter(v=>v>=getWeeklyGoal()).length;return consistent>=4;
   }},
 ];
 
 const MOTIVE_TRAINING=[
-  {icon:'💪',strong:'C\'est ce soir !',text:'Chaque séance est un investissement sur ton futur toi.'},
-  {icon:'🎯',strong:'Recomposition en route.',text:'2x/semaine + régularité = résultats visibles en 6-8 semaines.'},
+  {icon:'💪',strong:'Séance de la semaine.',text:'Chaque séance est un investissement sur ton futur toi.'},
+  {icon:'🎯',strong:'Recomposition en route.',text:'1 séance/semaine + badminton, tenue dans la durée, vaut mieux qu\'un rythme intenable.'},
   {icon:'🔑',strong:'La régularité prime.',text:'Une séance imparfaite vaut mieux qu\'une séance jamais faite.'},
   {icon:'📈',strong:'Tu progresses.',text:'Même quand tu ne le vois pas encore, ton corps s\'adapte.'},
   {icon:'🧠',strong:'La discipline se muscle.',text:'Chaque séance renforce ta capacité à t\'engager durablement.'},
-  {icon:'🔬',strong:'La science confirme.',text:'73,5 kg + 2x/sem musculation = recomposition possible en 12 semaines.'},
+  {icon:'🔬',strong:'La science confirme.',text:'La régularité hebdomadaire compte plus que l\'intensité d\'une seule semaine.'},
   {icon:'⚖️',strong:'Déficit calorique naturel.',text:'La musculation augmente ton métabolisme de base. Tu brûles plus au repos.'},
 ];
 const MOTIVE_STREAK=[
-  {icon:'🔥',strong:'Ne brise pas la série !',text:'Tu as une séance de streak. Ce soir, tu la gardes.'},
+  {icon:'🔥',strong:'Série en cours.',text:'Une séance cette semaine suffit à la prolonger.'},
   {icon:'🔥',strong:'Série en cours !',text:'Chaque séance supplémentaire rend la prochaine plus facile.'},
   {icon:'🏆',strong:'Ta régularité paie.',text:'Ton streak montre que tu as changé tes habitudes pour de bon.'},
 ];
@@ -897,46 +1058,165 @@ const CHECKIN_FEEDBACK={
 // ============================================================
 let state={
   name:'Boris',
-  trainingDays:[1,4],
+  weeklyGoal:WEEKLY_GOAL_DEFAULT, // séances de renforcement visées par semaine
+  trainingDays:[1], // lundi par défaut (rythme réel)
   history:[],
   earnedBadges:[],
   notifications:false,
-  notifTime:'19:00',
+  notifTime:'17:30',
+  intensity:null, // 'light' reprise douce 2 séries | 'full' séance complète
   checkins:{},
   repsHistory:{}, // exId -> [{date, reps:[]}]
   xp:0,
   level:1,
   xpLog:[],
   challenge:null, // {startDate, rewardText, stakeText, sessionsRequired, sessionsWeek, weeklyTarget, completed, failed}
-  weeklyPenalties:{}, // weekKey -> true, tracks weeks where penalty was already applied
+  weeklyPenalties:{}, // legacy : malus hebdomadaire supprimé le 13/12/2026, conservé pour compatibilité des données
   progressionStep:{} // exId -> step index (0-based), tracks current progression level
 };
 
-let ws={active:false,type:'A',startTime:null,completed:[],woTimer:null};
-let timerRemaining=0,timerTotal=0,timerTick=null,timerMode='rest';
+let ws={active:false,type:'A',startTime:null,completed:[],woTimer:null,light:false};
+let timerRemaining=0,timerTotal=0,timerTick=null,timerMode='rest',timerEndAt=0,timerUpd=null;
 let deferredPrompt=null;
 let selectedExId=null;
 
+const STATE_KEY='bodyflow_v118';
+const BACKUP_KEY='bodyflow_backup';
+function defaultState(){
+  return {name:'Boris',weeklyGoal:WEEKLY_GOAL_DEFAULT,trainingDays:[1],history:[],
+    earnedBadges:[],notifications:false,notifTime:'17:30',checkins:{},repsHistory:{},
+    xp:0,level:1,xpLog:[],challenge:null,weeklyPenalties:{},progressionStep:{},
+    intensity:null,schemaVersion:2,xpCurveVersion:0,lastExportAt:null,revision:0};
+}
+function escHtml(v){
+  return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function normalizeState(saved){
+  const base=defaultState();
+  if(!saved||typeof saved!=='object'||Array.isArray(saved))return base;
+  const st={...base,...saved};
+  st.name=typeof st.name==='string'?st.name.slice(0,40):'Boris';
+  st.weeklyGoal=Math.min(7,Math.max(1,parseInt(st.weeklyGoal,10)||WEEKLY_GOAL_DEFAULT));
+  st.trainingDays=Array.isArray(st.trainingDays)
+    ? [...new Set(st.trainingDays.map(Number).filter(d=>Number.isInteger(d)&&d>=0&&d<=6))] : [1];
+  st.history=Array.isArray(st.history)?st.history.filter(h=>h&&typeof h==='object'&&typeof h.type==='string'&&!isNaN(new Date(h.date))).map((h,i)=>({
+    ...h,
+    id:typeof h.id==='string'&&h.id?h.id:('legacy-'+h.date+'-'+h.type+'-'+i),
+    duration:Math.max(0,Number(h.duration)||0),
+    exercises:Math.max(0,parseInt(h.exercises,10)||0),
+    partial:!!h.partial,external:!!h.external,
+    activityName:typeof h.activityName==='string'?h.activityName.slice(0,80):h.activityName
+  })):[];
+  st.earnedBadges=Array.isArray(st.earnedBadges)?st.earnedBadges.filter(b=>typeof b==='string'):[];
+  st.notifications=!!st.notifications;
+  st.notifTime=/^\d{2}:\d{2}$/.test(st.notifTime||'')?st.notifTime:'17:30';
+  st.checkins=(st.checkins&&typeof st.checkins==='object'&&!Array.isArray(st.checkins))?st.checkins:{};
+  st.repsHistory=(st.repsHistory&&typeof st.repsHistory==='object'&&!Array.isArray(st.repsHistory))?st.repsHistory:{};
+  Object.keys(st.repsHistory).forEach(exId=>{
+    const arr=Array.isArray(st.repsHistory[exId])?st.repsHistory[exId]:[];
+    st.repsHistory[exId]=arr.filter(e=>e&&Array.isArray(e.reps)).map(e=>({
+      ...e,reps:e.reps.map(r=>Math.max(0,Number(r)||0)).slice(0,6)
+    })).slice(-30);
+  });
+  st.xp=Math.max(0,Number(st.xp)||0);
+  st.xpLog=Array.isArray(st.xpLog)?st.xpLog.filter(e=>e&&typeof e==='object').slice(-200):[];
+  st.weeklyPenalties=(st.weeklyPenalties&&typeof st.weeklyPenalties==='object')?st.weeklyPenalties:{};
+  st.progressionStep=(st.progressionStep&&typeof st.progressionStep==='object'&&!Array.isArray(st.progressionStep))?st.progressionStep:{};
+  Object.keys(st.progressionStep).forEach(exId=>{
+    const chain=PROGRESSION_CHAINS[exId];
+    const v=parseInt(st.progressionStep[exId],10)||0;
+    st.progressionStep[exId]=chain?Math.min(chain.length-1,Math.max(0,v)):Math.max(0,v);
+  });
+  // Étiquette les anciennes entrées de reps au palier courant, une
+  // fois : après une montée de palier, elles ne compteront plus.
+  Object.keys(st.repsHistory).forEach(exId=>{
+    const cur=st.progressionStep[exId]||0;
+    st.repsHistory[exId].forEach(e=>{if(e.step===undefined)e.step=cur;});
+  });
+  if(st.challenge&&typeof st.challenge==='object'&&!isNaN(new Date(st.challenge.startDate))){
+    st.challenge={...st.challenge,
+      weeklyTarget:Math.min(7,Math.max(1,parseInt(st.challenge.weeklyTarget,10)||st.weeklyGoal)),
+      weeks:Math.min(12,Math.max(1,parseInt(st.challenge.weeks,10)||4)),
+      rewardText:String(st.challenge.rewardText||'').slice(0,200),
+      stakeText:String(st.challenge.stakeText||'').slice(0,200),
+      completed:!!st.challenge.completed,failed:!!st.challenge.failed};
+  }else st.challenge=null;
+  st.intensity=(st.intensity==='light'||st.intensity==='full')?st.intensity:null;
+  st.schemaVersion=2;
+  st.xpCurveVersion=parseInt(st.xpCurveVersion,10)||0;
+  st.revision=parseInt(st.revision,10)||0;
+  return st;
+}
 function loadState(){
-  // Try v1.3 key first, then migrate from v1.2
+  const keys=[STATE_KEY,'bodyflow_v117','bodyflow_v116','bodyflow_v115','bodyflow_v114','bodyflow_v112','bodyflow_v111','bodyflow_v110','bodyflow_v19',BACKUP_KEY];
+  for(const key of keys){
+    let raw=null;
+    try{raw=localStorage.getItem(key);}catch(e){continue;}
+    if(!raw)continue;
+    try{
+      const saved=JSON.parse(raw);
+      if(!saved||typeof saved!=='object')throw new Error('forme invalide');
+      const isLegacyRhythm=saved.weeklyGoal===undefined;
+      state=normalizeState(saved);
+      if(isLegacyRhythm){
+        state.weeklyGoal=WEEKLY_GOAL_DEFAULT;
+        if(state.trainingDays.length===2&&state.trainingDays.includes(1)&&state.trainingDays.includes(4))state.trainingDays=[1];
+        if(!saved.notifTime||saved.notifTime==='19:00')state.notifTime='17:30';
+      }
+      return;
+    }catch(e){
+      // Donnée corrompue : on la préserve telle quelle pour
+      // récupération manuelle, on ne l'écrase jamais en silence.
+      try{
+        const corruptKey='bodyflow_corrupt_'+key;
+        if(!localStorage.getItem(corruptKey))localStorage.setItem(corruptKey,raw);
+      }catch(_){}
+      continue;
+    }
+  }
   try{
-    const s=localStorage.getItem('bodyflow_v118')||localStorage.getItem('bodyflow_v117')||localStorage.getItem('bodyflow_v116')||localStorage.getItem('bodyflow_v115')||localStorage.getItem('bodyflow_v114')||localStorage.getItem('bodyflow_v112')||localStorage.getItem('bodyflow_v111')||localStorage.getItem('bodyflow_v110')||localStorage.getItem('bodyflow_v19');
-    if(s){state={...state,...JSON.parse(s)};return;}
     const old=localStorage.getItem('bodyflow_v12');
     if(old){
       const o=JSON.parse(old);
-      state={...state,history:o.history||[],earnedBadges:o.earnedBadges||[],
-             trainingDays:o.trainingDays||[1,4],notifications:o.notifications||false,
-             notifTime:o.notifTime||'19:00',repsHistory:o.repsHistory||{},name:o.name||'Boris'};
+      state=normalizeState({history:o.history||[],earnedBadges:o.earnedBadges||[],
+        trainingDays:o.trainingDays||[1],notifications:o.notifications||false,
+        notifTime:o.notifTime||'17:30',repsHistory:o.repsHistory||{},name:o.name||'Boris'});
     }
   }catch(e){}
 }
-function saveState(){localStorage.setItem('bodyflow_v118',JSON.stringify(state))}
+let saveErrorShown=false;
+function saveState(){
+  try{
+    state.revision=(state.revision||0)+1;
+    const json=JSON.stringify(state);
+    const prev=localStorage.getItem(STATE_KEY);
+    if(prev&&prev!==json){
+      try{localStorage.setItem(BACKUP_KEY,prev);}catch(_){}
+    }
+    localStorage.setItem(STATE_KEY,json);
+    return true;
+  }catch(e){
+    if(!saveErrorShown){saveErrorShown=true;showToast('⚠️ Sauvegarde impossible (stockage plein ou bloqué) — exporte tes données !');}
+    return false;
+  }
+}
+// Autre onglet / autre contexte : recharger plutôt qu'écraser.
+window.addEventListener('storage',e=>{
+  if(e.key!==STATE_KEY||!e.newValue||ws.active)return;
+  try{
+    const incoming=JSON.parse(e.newValue);
+    if((incoming.revision||0)>(state.revision||0)){
+      state=normalizeState(incoming);
+      applyProgressionToSessions();renderProgramme();updateToday();renderChallenge();
+      showToast('Données mises à jour depuis un autre onglet ↩');
+    }
+  }catch(_){}
+});
 
 // ============================================================
 // NAVIGATION
 // ============================================================
-function showScreen(name,btn){
+function showScreen(name,btn){window.scrollTo(0,0);
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById('screen-'+name).classList.add('active');
   document.querySelectorAll('.ni').forEach(b=>b.classList.remove('active'));
@@ -949,12 +1229,43 @@ function showScreen(name,btn){
 // ============================================================
 // TODAY — gestion etat seance deja faite aujourd hui
 // ============================================================
-function todayKey(){return new Date().toISOString().split('T')[0]}
+function localDateKey(date){
+  const d = date ? new Date(date) : new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function todayKey(){return localDateKey(new Date())}
+// Jour local figé à la saisie : immunise contre voyages/fuseaux.
+function recordDayKey(h){return (h&&/^\d{4}-\d{2}-\d{2}$/.test(h.day||''))?h.day:localDateKey(h.date);}
+function recordWeekKey(h){return getWeekKey(recordDayKey(h)+'T12:00:00');}
 
-function sessionDoneToday(){
-  return state.history.some(h=>h.date.startsWith(todayKey()));
+function getWeeklyProgress(){
+  // Objectif hebdomadaire : séances A/B complètes de la semaine en
+  // cours (lundi-dimanche), comme le défi. Les partielles et les
+  // activités externes (badminton…) ne le clôturent pas.
+  const goal=getWeeklyGoal();
+  const wk=getWeekKey(new Date());
+  const done=state.history.filter(h=>(h.type==='A'||h.type==='B')&&!h.partial&&recordWeekKey(h)===wk).length;
+  return {done,goal,reached:done>=goal};
 }
 
+function sessionDoneToday(){
+  // Seule une séance A/B clôt la journée : une activité externe
+  // (badminton…) est un bonus, elle ne remplace pas la séance.
+  return state.history.some(h=>(h.type==='A'||h.type==='B')&&!h.partial&&recordDayKey(h)===todayKey());
+}
+
+
+function renderHeroMeta(sess,weekly){
+  const meta=document.getElementById('hero-meta'),prev=document.getElementById('hero-preview'),week=document.getElementById('hero-week');
+  if(!meta||!prev||!week)return;
+  const light=getIntensity()==='light';
+  meta.innerHTML=`<span class="hero-chip">⏱ ${light?'20-25':'~30'} min</span><span class="hero-chip">${sess.exercises.length} exercices</span><span class="hero-chip">${light?'Reprise douce · 2 séries':'Séance complète'}</span><span class="hero-chip">${weekly.done}/${weekly.goal} cette semaine</span>`;
+  const sets=light?2:null;
+  prev.innerHTML='<div class="hero-preview-title">Au programme</div>'+sess.exercises.map(ex=>`<div class="hero-ex"><b>${ex.name}</b><span>${sets||ex.sets} × ${ex.exType==='timed'?ex.repsTarget+'s':ex.repsTarget}</span></div>`).join('');
+  const labels=['L','M','Me','J','V','S','D'],order=[1,2,3,4,5,6,0],today=new Date().getDay();
+  const doneDays=new Set(state.history.filter(h=>(h.type==='A'||h.type==='B')&&!h.partial&&recordWeekKey(h)===getWeekKey(new Date())).map(h=>new Date(recordDayKey(h)+'T12:00:00').getDay()));
+  week.innerHTML=order.map((d,i)=>`<div class="hero-day${d===today?' today':''}${doneDays.has(d)?' done':''}${state.trainingDays.includes(d)?' planned':''}"><i>${doneDays.has(d)?'✓':labels[i]}</i>${labels[i]}</div>`).join('');
+}
 function updateToday(){
   const now=new Date();
   const DAYS=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
@@ -967,6 +1278,7 @@ function updateToday(){
 
   const isTrainingDay=state.trainingDays.includes(now.getDay());
   const doneToday=sessionDoneToday();
+  const weekly=getWeeklyProgress();
   const nextType=getNextType();
   const hero=document.getElementById('hero-card');
   const restEarned=document.getElementById('rest-earned');
@@ -980,37 +1292,56 @@ function updateToday(){
   checkinCard.style.display='none';
   progAlert.style.display='none';
   nextCard.style.display='none';
+  document.getElementById('intensity-btn').style.display='none';
 
   if(doneToday){
     // Séance déjà faite aujourd'hui → mode "repos mérité"
-    const last=state.history[state.history.length-1];
+    const last=[...state.history].reverse().find(h=>h.type==='A'||h.type==='B');
     const sess=SESSIONS[last.type];
     hero.style.background='linear-gradient(135deg,#1A1A1A,#2D2D2D)';
-    document.getElementById('hero-label').textContent='REPOS MÉRITÉ';
+    document.getElementById('hero-label').textContent='SÉANCE FAITE';
     document.getElementById('hero-title').textContent=`Séance ${last.type} ✓`;
-    document.getElementById('hero-sub').textContent=`${sess.name} · ${last.duration} min · ${last.exercises} exercices`;
+    document.getElementById('hero-sub').textContent=`${sess.name} · ${last.duration} min · ${last.exercises} exercices`;renderHeroMeta(sess,weekly);
     document.getElementById('start-btn').style.display='none';
     restEarned.style.display='block';
     document.getElementById('other-activity-btn-wrap').style.display='block';
     document.getElementById('rest-earned-title').textContent=`Séance ${last.type} dans la boîte 💪`;
-    document.getElementById('rest-earned-sub').textContent=`${last.duration} min · ${last.exercises} exercices complétés`;
+    document.getElementById('rest-earned-sub').textContent=weekly.reached
+      ? `Semaine tenue ✅ · ${weekly.done}/${weekly.goal} séance${weekly.goal>1?'s':''} cette semaine`
+      : `${last.duration} min · ${last.exercises} exercices complétés · encore ${weekly.goal-weekly.done} séance${weekly.goal-weekly.done>1?'s':''} cette semaine`;
     setMotive(true);
-  }else if(isTrainingDay){
+  }else if(!weekly.reached){
+    // Séance de rattrapage : tant que l'objectif hebdomadaire n'est
+    // pas atteint, la séance reste démarrable n'importe quel jour,
+    // pas seulement le jour d'entraînement préféré. Un lundi manqué
+    // ne rend plus la semaine impossible.
     const sess=SESSIONS[nextType];
     hero.style.background=`linear-gradient(135deg,${sess.color},${darken(sess.color,35)})`;
-    document.getElementById('hero-label').textContent='SÉANCE DU JOUR';
+    document.getElementById('hero-label').textContent=isTrainingDay?'SÉANCE DU JOUR':'SÉANCE DE LA SEMAINE — JUSQU\'À DIMANCHE';
     document.getElementById('hero-title').textContent=`Séance ${nextType}`;
-    document.getElementById('hero-sub').textContent=`${sess.name} · ${sess.exercises.length} exercices`;
-    document.getElementById('start-btn').style.display='inline-flex';
+    const light=getIntensity()==='light';
+    const draft=loadDraft();
+    document.getElementById('hero-sub').textContent=(isTrainingDay
+      ? `${sess.name} · ${sess.exercises.length} exercices · ${weekly.done}/${weekly.goal} cette semaine`
+      : `${sess.name} · ${sess.exercises.length} exercices · ${weekly.done}/${weekly.goal} cette semaine, rattrapage possible jusqu'à dimanche`)
+      + (light?' · reprise douce 2 séries, ~20-25 min':' · ~30 min');
+    const startBtn=document.getElementById('start-btn');
+    startBtn.style.display='inline-flex';
+    startBtn.textContent=draft?'▶ Reprendre la séance en cours':'▶ Commencer la séance';
+    renderHeroMeta(sess,weekly);const iBtn=document.getElementById('intensity-btn');
+    iBtn.style.display=draft?'none':'inline-block';
+    iBtn.textContent=light?'Passer en séance complète':'Passer en reprise douce (2 séries)';
+    document.getElementById('other-activity-btn-wrap').style.display='block';
     setMotive(false);
     checkProgressionAlerts(nextType);
   }else{
-    // Jour de repos classique
+    // Objectif hebdomadaire atteint : semaine tenue, aucune séance
+    // imposée. Le badminton et les autres activités restent en bonus.
     hero.style.background='linear-gradient(135deg,#4B5563,#1F2937)';
-    document.getElementById('hero-label').textContent='JOUR DE REPOS';
-    document.getElementById('hero-title').textContent='Récupération active';
-    document.getElementById('hero-sub').textContent='Marche 20 min · Étirements · Hydratation';
-    document.getElementById('start-btn').style.display='none';
+    document.getElementById('hero-label').textContent='SEMAINE TENUE ✅';
+    document.getElementById('hero-title').textContent='Objectif atteint';
+    document.getElementById('hero-sub').textContent=`${weekly.done}/${weekly.goal} séance${weekly.goal>1?'s':''} cette semaine · récupération active, bonus bienvenu 🏸`;
+    document.getElementById('start-btn').style.display='none';renderHeroMeta(SESSIONS[nextType],weekly);
     checkinCard.style.display='block';
     document.getElementById('other-activity-btn-wrap').style.display='block';
     // Restore checkin if already done
@@ -1032,9 +1363,12 @@ function updateToday(){
     setMotive(true);
   }
 
+  const hasStrength=state.history.some(h=>h.type==='A'||h.type==='B');
+  document.getElementById('today-stats').style.display=hasStrength?'grid':'none';
+  document.getElementById('xp-card').style.display=hasStrength?'block':'none';
   const curStreak=computeStreak();
   document.getElementById('stat-streak').textContent=curStreak+'🔥';
-  document.getElementById('stat-total').textContent=state.history.length;
+  document.getElementById('stat-total').textContent=state.history.filter(h=>h.type==='A'||h.type==='B').length;
   updateXpCard();
 
   // Streak+perf card
@@ -1042,7 +1376,7 @@ function updateToday(){
   if(state.history.length>0){
     spCard.style.display='block';
     document.getElementById('streak-big').textContent=curStreak+'🔥';
-    document.getElementById('streak-sub').textContent=curStreak>=2?'semaines consécutives — continue !':curStreak===1?'semaine — ne brise pas la série !':'Commence ta série ce soir !';
+    document.getElementById('streak-sub').textContent=curStreak>=2?'semaines consécutives — continue !':curStreak===1?'semaine — la suivante prolonge la série':'Commence ta série cette semaine !';
     // Last pompes reps
     const pompeHist=state.repsHistory['a3']||[];
     if(pompeHist.length){
@@ -1062,14 +1396,11 @@ function setMotive(isRest){
   if(isRest){pool=MOTIVE_REST;}
   else if(streak>=1&&Math.random()<0.4){pool=MOTIVE_STREAK;}
   else{pool=MOTIVE_TRAINING;}
-  const m=pool[Math.floor(Math.random()*pool.length)];
+  const daySeed=[...todayKey()].reduce((a,c)=>a+c.charCodeAt(0),0);const m=pool[daySeed%pool.length];
   const card=document.getElementById('motive-card');
   document.getElementById('motive-icon').textContent=m.icon;
   document.getElementById('motive-text').innerHTML='<strong>'+m.strong+'</strong>'+m.text;
-  card.style.background=isRest?'linear-gradient(135deg,#4B5563,#374151)':
-    streak>=3?'linear-gradient(135deg,#E8554E,'+darken('#E8554E',25)+')':
-    streak>=1?'linear-gradient(135deg,#F59E0B,'+darken('#F59E0B',25)+')':
-    'linear-gradient(135deg,#3DAA6E,#2D7A4F)';
+  card.style.background='';
 }
 
 function setCheckin(mood,btn){
@@ -1094,8 +1425,7 @@ function checkProgressionAlerts(sessionType){
     const target=step.repsTarget;
     const hist=state.repsHistory[ex.id]||[];
     if(!hist.length)return;
-    const last3=hist.slice(-3);
-    const hitCount=last3.filter(s=>(s.reps||[]).length>0&&s.reps.every(r=>r>=target)).length;
+    const hitCount=tierHitCount(ex.id);
     if(hitCount>0)candidates.push({ex,hitCount,target,nextLabel:chain[currentStep+1]?.label});
   });
   const alert=document.getElementById('prog-alert');
@@ -1103,33 +1433,96 @@ function checkProgressionAlerts(sessionType){
   candidates.sort((a,b)=>b.hitCount-a.hitCount);
   const {ex,hitCount,target,nextLabel}=candidates[0];
   alert.style.display='flex';
-  if(hitCount>=3){
+  if(hitCount>=SESSIONS_PER_TIER){
     document.getElementById('prog-alert-title').textContent='🎯 Prêt à progresser : '+ex.name;
-    document.getElementById('prog-alert-sub').textContent='3/3 séances à '+target+'+ — progression automatique à la fin de ta prochaine séance !';
+    document.getElementById('prog-alert-sub').textContent=SESSIONS_PER_TIER+'/'+SESSIONS_PER_TIER+' séances à '+target+'+ — progression automatique à la fin de ta prochaine séance !';
   } else {
     document.getElementById('prog-alert-title').textContent='📈 Progression en cours : '+ex.name;
-    document.getElementById('prog-alert-sub').textContent=hitCount+'/3 séances à '+target+'+ reps → prochain palier : '+(nextLabel||'niveau max');
+    document.getElementById('prog-alert-sub').textContent=hitCount+'/'+SESSIONS_PER_TIER+' séances à '+target+'+ reps → prochain palier : '+(nextLabel||'niveau max');
   }
 }
 
 // ============================================================
+// BROUILLON DE SÉANCE — survit au rechargement
+// ============================================================
+const DRAFT_KEY='bodyflow_draft';
+function saveDraft(){
+  if(!ws.active) return;
+  try{
+    const reps={};
+    SESSIONS[ws.type].exercises.forEach(ex=>{
+      const vals=[];
+      for(let i=1;i<=4;i++){const el=document.getElementById(`rep-${ex.id}-${i}`);vals.push(el?el.value:'');}
+      if(vals.some(v=>v!==''))reps[ex.id]=vals;
+    });
+    localStorage.setItem(DRAFT_KEY,JSON.stringify({
+      type:ws.type,light:!!ws.light,completed:[...ws.completed],reps,
+      elapsedSecs:Math.max(0,Math.floor((Date.now()-ws.startTime)/1000)),
+      savedAt:Date.now()
+    }));
+  }catch(e){}
+}
+function loadDraft(){
+  try{
+    const raw=localStorage.getItem(DRAFT_KEY);
+    if(!raw)return null;
+    const d=JSON.parse(raw);
+    if(!d||(d.type!=='A'&&d.type!=='B')||!Array.isArray(d.completed))return null;
+    if(Date.now()-(d.savedAt||0)>12*3600*1000){localStorage.removeItem(DRAFT_KEY);return null;}
+    return d;
+  }catch(e){return null;}
+}
+function clearDraft(){try{localStorage.removeItem(DRAFT_KEY);}catch(e){}}
+
+// ============================================================
 // WORKOUT
 // ============================================================
+let wakeLock=null,audioCtx=null;
+async function acquireWakeLock(){
+  try{if('wakeLock'in navigator)wakeLock=await navigator.wakeLock.request('screen');}catch(e){}
+}
+function releaseWakeLock(){try{if(wakeLock)wakeLock.release();}catch(e){}wakeLock=null;}
+function ensureAudio(){
+  try{
+    if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended')audioCtx.resume();
+  }catch(e){}
+}
 function startWorkout(){
-  const type=getNextType();
-  ws={active:true,type,startTime:Date.now(),completed:[],woTimer:null};
+  ensureAudio();acquireWakeLock();
+  const draft=loadDraft();
+  const type=draft?draft.type:getNextType();
+  ws={active:true,type,
+      startTime:draft?Date.now()-((draft.elapsedSecs||0)*1000):Date.now(),
+      completed:draft?draft.completed.filter(id=>SESSIONS[type].exercises.some(e=>e.id===id)):[],
+      woTimer:null,
+      light:draft?!!draft.light:getIntensity()==='light'};
   const sess=SESSIONS[type];
-  document.getElementById('wo-type-label').textContent='SÉANCE '+type;
+  document.getElementById('wo-type-label').textContent='SÉANCE '+type+(ws.light?' · REPRISE DOUCE':'');
   document.getElementById('wo-title').textContent=sess.name;
   renderExercises(sess);
+  if(draft){
+    ws.completed.forEach(id=>{
+      const item=document.getElementById('ex-'+id),chk=document.getElementById('check-'+id);
+      if(item)item.classList.add('done'); if(chk)chk.textContent='✓';
+    });
+    Object.entries(draft.reps||{}).forEach(([exId,vals])=>{
+      (vals||[]).forEach((v,i)=>{const el=document.getElementById(`rep-${exId}-${i+1}`);if(el&&v!=='')el.value=v;});
+    });
+    showToast('Séance reprise là où tu l\'avais laissée ↩');
+  }
   updateWP();
+  saveDraft();
   document.getElementById('workout-overlay').classList.add('active');
   document.getElementById('mini-timer').classList.remove('active');
   document.getElementById('wo-partial').style.display='none';
-  ws.woTimer=setInterval(()=>{
+  const tickWo=()=>{
     const e=Math.floor((Date.now()-ws.startTime)/1000);
     document.getElementById('wo-time').textContent=`${String(Math.floor(e/60)).padStart(2,'0')}:${String(e%60).padStart(2,'0')}`;
-  },1000);
+    if(e%10===0)saveDraft();
+  };
+  tickWo();
+  ws.woTimer=setInterval(tickWo,1000);
 }
 
 function renderExercises(sess){
@@ -1151,62 +1544,63 @@ function renderExercises(sess){
       } else {
         const exStep=exChain[curStep];
         const exTarget=exStep.repsTarget;
-        const last3=hist.slice(-3);
-        const hitCount=last3.filter(s=>(s.reps||[]).length>0&&s.reps.every(r=>r>=exTarget)).length;
-        if(hitCount>=3){
-          progBadge='<div class="prog-unlock">🎯 3/3 — progression auto à la fin de séance !</div>';
+        const hitCount=tierHitCount(ex.id);
+        if(hitCount>=SESSIONS_PER_TIER){
+          progBadge='<div class="prog-unlock">🎯 '+SESSIONS_PER_TIER+'/'+SESSIONS_PER_TIER+' — progression auto à la fin de séance !</div>';
         } else if(hitCount>0){
           const nextLbl=exChain[curStep+1]?.label||'niveau max';
-          progBadge='<div class="prog-unlock" style="background:linear-gradient(135deg,#059669,#047857)">'+hitCount+'/3 → '+nextLbl+'</div>';
+          progBadge='<div class="prog-unlock" style="background:linear-gradient(135deg,#059669,#047857)">'+hitCount+'/'+SESSIONS_PER_TIER+' → '+nextLbl+'</div>';
         }
       }
     }
 
     // Timer buttons: repos + exercise timer if timed/cardio
-    const isTimedEx=ex.exType==='timed'||ex.exType==='cardio';
+    const isTimedEx=ex.exType==='timed';
     const timerBtns=`
-      ${isTimedEx?`<button class="btn-timer exercise-timer" onclick="startTimer(${ex.repsTarget},'${ex.name.substring(0,15)}','exercise')">▶ ${ex.repsTarget}s</button>`:''}
-      <button class="btn-timer" onclick="startTimer(${ex.restSecs},'${ex.name.substring(0,15)}','rest')">⏱ ${ex.restSecs}s</button>
+      ${isTimedEx?`<button class="btn-timer exercise-timer" onclick="startTimer(${ex.repsTarget},'${ex.name.substring(0,15)}','exercise')">▶ Tenir ${ex.repsTarget}s</button>`:''}
+      <button class="btn-timer" onclick="startTimer(${ex.restSecs},'${ex.name.substring(0,15)}','rest')">⏱ Repos ${ex.restSecs}s</button>
       <button class="btn-info" onclick="toggleDetail('${ex.id}')">ℹ️</button>
     `;
 
     // Reps hint text
     const targetLabel=ex.exType==='timed'?`${ex.repsTarget} secondes par série`:
                       ex.exType==='cardio'?`${ex.repsTarget} répétitions par série`:
-                      `Objectif : ${ex.sets} × ${ex.repsTarget} reps`;
+                      `Objectif : ${effectiveSets(ex)} × ${ex.repsTarget} reps`;
     const repsHint=ex.exType==='timed'?
       `Saisis le temps tenu (en secondes) pour chaque série — ça permettra de suivre ta progression.`:
       ex.exType==='cardio'?
       `Saisis le nombre de jumping jacks par série.`:
       `Note tes reps pour chaque série — même si tu fais moins que l'objectif. Ça sert à visualiser ta progression séance après séance.`;
 
+    const easyAlt=(ex.alts||[]).find(a=>/facile/i.test(a.diff||''))||(ex.alts||[])[0];
+    const bandLabels={'gray':'grise','dark-gray':'gris foncé','black':'noire'};
+    const practical=`<div class="ex-detail-section"><div class="ex-detail-title">🧰 En pratique</div><div class="ex-detail-content">${ex.elasticVariant?`Bande ${bandLabels[ex.elasticVariant.band]||ex.elasticVariant.band} — ${ex.elasticVariant.usage}<br>`:''}${easyAlt?`<strong>Alternative facile :</strong> ${easyAlt.name} — ${easyAlt.desc}<br>`:''}${ex.videoLink?`<a href="${ex.videoLink}" target="_blank" rel="noopener">▶ Voir le mouvement</a>`:''}</div></div>`;
     const div=document.createElement('div');
     div.className='exercise-item';
     div.id='ex-'+ex.id;
     div.innerHTML=`
       <div class="exercise-main">
-        <div class="ex-check" id="check-${ex.id}" onclick="toggleComplete('${ex.id}')"></div>
+        <button type="button" class="ex-check" id="check-${ex.id}" aria-label="Marquer ${ex.name} comme terminé" aria-pressed="false" onclick="toggleComplete('${ex.id}')"></button>
         <div class="ex-info" onclick="toggleDetail('${ex.id}')">
           <div class="ex-name">${ex.name}</div>
-          <div class="ex-sets">${ex.sets} × ${ex.exType==='timed'?ex.repsTarget+'s':ex.repsTarget+' reps'} · ${ex.restSecs}s repos</div>
+          <div class="ex-sets">${effectiveSets(ex)} × ${ex.exType==='timed'?ex.repsTarget+'s':ex.repsTarget+' reps'}${/bulgare/i.test(ex.name)?' /jambe':/latéral/i.test(ex.name)?' /côté':''} · ${ex.restSecs}s repos</div>
           ${prevText?`<div class="ex-prev">${prevText}</div>`:''}
         </div>
         <div class="ex-actions">${timerBtns}</div>
       </div>
-      <div class="ex-detail" id="detail-${ex.id}">
-        <div class="ex-detail-section"><div class="ex-detail-title">🎯 Pourquoi</div><div class="ex-detail-content">${ex.why}</div></div>
-        <div class="ex-detail-section"><div class="ex-detail-title">📐 Technique</div><div class="ex-detail-content"><ul>${ex.technique.map(t=>`<li>${t}</li>`).join('')}</ul></div></div>
-        <div class="ex-detail-section"><div class="ex-detail-title">📈 Progression</div><div class="ex-detail-content">${ex.progression}</div></div>
-        ${progBadge}
-        <div class="reps-section">
+      <div class="reps-inline"><div class="reps-section">
           <div class="reps-section-title">✏️ ${ex.exType==='timed'?'Temps réalisé':'Reps réalisées'}</div>
           <div class="reps-hint">${repsHint}</div>
           <div class="reps-input-row">
-            <input class="rep-input" placeholder="S1" id="rep-${ex.id}-1" type="number" min="0" max="999" inputmode="numeric">
-            <input class="rep-input" placeholder="S2" id="rep-${ex.id}-2" type="number" min="0" max="999" inputmode="numeric">
-            ${ex.sets>=3?`<input class="rep-input" placeholder="S3" id="rep-${ex.id}-3" type="number" min="0" max="999" inputmode="numeric">`:''}
+            ${Array.from({length:effectiveSets(ex)},(_,i)=>`<input class="rep-input" placeholder="S${i+1}" aria-label="${ex.name} série ${i+1}" id="rep-${ex.id}-${i+1}" type="number" min="0" max="999" inputmode="numeric" oninput="saveDraft()">`).join('')}
           </div>
-        </div>
+        </div></div>
+      <div class="ex-detail" id="detail-${ex.id}">
+        ${practical}
+        ${progBadge}
+        <div class="ex-detail-section"><div class="ex-detail-title">🎯 Pourquoi</div><div class="ex-detail-content">${ex.why}</div></div>
+        <div class="ex-detail-section"><div class="ex-detail-title">📐 Technique</div><div class="ex-detail-content"><ul>${ex.technique.map(t=>`<li>${t}</li>`).join('')}</ul></div></div>
+        <div class="ex-detail-section"><div class="ex-detail-title">📈 Progression</div><div class="ex-detail-content">${exChain?exChain.map(x=>x.label).join(' → '):ex.progression}</div></div>
         <button class="btn btn-g" style="margin-top:12px;width:100%;justify-content:center" onclick="toggleComplete('${ex.id}')">✅ Exercice terminé</button>
       </div>`;
     list.appendChild(div);
@@ -1221,13 +1615,19 @@ function toggleComplete(id){
     ws.completed.push(id);
     document.getElementById('ex-'+id).classList.add('done');
     document.getElementById('check-'+id).textContent='✓';
+    document.getElementById('check-'+id).setAttribute('aria-pressed','true');
     document.getElementById('detail-'+id).classList.remove('open');
   }else{
     ws.completed=ws.completed.filter(x=>x!==id);
     document.getElementById('ex-'+id).classList.remove('done');
     document.getElementById('check-'+id).textContent='';
+    document.getElementById('check-'+id).setAttribute('aria-pressed','false');
   }
   updateWP();
+  saveDraft();
+  if(!isDone){try{navigator.vibrate&&navigator.vibrate(30);}catch(e){}
+    const nxt=SESSIONS[ws.type].exercises.find(e=>!ws.completed.includes(e.id));
+    if(nxt){const el=document.getElementById('ex-'+nxt.id);if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'center'});}}
 }
 
 function updateWP(){
@@ -1235,12 +1635,13 @@ function updateWP(){
   const done=ws.completed.length;
   document.getElementById('wp-count').textContent=`${done} / ${total}`;
   document.getElementById('wp-fill').style.width=`${(done/total)*100}%`;
+  SESSIONS[ws.type].exercises.forEach(ex=>{const it=document.getElementById('ex-'+ex.id);if(it)it.classList.toggle('current',!ws.completed.includes(ex.id)&&SESSIONS[ws.type].exercises.find(e=>!ws.completed.includes(e.id))?.id===ex.id);});
   const btn=document.getElementById('finish-btn');
   const partial=document.getElementById('wo-partial');
   if(done===total){
     btn.className='btn btn-full complete';btn.textContent='✅ Terminer la séance';partial.style.display='none';
-  }else if(done>=3){
-    btn.className='btn btn-full partial';btn.textContent=`⚡ Terminer en partiel (${done}/${total})`;partial.style.display='block';
+  }else if(done>=1){
+    btn.className='btn btn-full partial';btn.textContent=done<3?`⚡ Enregistrer ce début (${done}/${total})`:`⚡ Terminer en partiel (${done}/${total})`;partial.style.display='block';
   }else{
     btn.className='btn btn-full locked';btn.textContent=`✅ Terminer (${done}/${total} faits)`;partial.style.display='none';
   }
@@ -1252,6 +1653,7 @@ function updateWP(){
 function startTimer(sec,label,mode){
   if(timerTick)clearInterval(timerTick);
   timerRemaining=sec;timerTotal=sec;timerMode=mode||'rest';
+  timerEndAt=Date.now()+sec*1000; // horodaté : pas de dérive en arrière-plan
   const mini=document.getElementById('mini-timer');
   const timeEl=document.getElementById('mt-time');
   const barEl=document.getElementById('mt-bar');
@@ -1260,30 +1662,39 @@ function startTimer(sec,label,mode){
   barEl.className='mt-bar '+(mode==='exercise'?'mt-type-exercise':'mt-type-rest');
   mini.classList.add('active');
   const upd=()=>{
+    timerRemaining=Math.max(0,Math.ceil((timerEndAt-Date.now())/1000));
     timeEl.textContent=timerRemaining;
     timeEl.className='mt-time'+(timerRemaining<=5?' urgent':'');
-    barEl.style.width=`${(timerRemaining/timerTotal)*100}%`;
+    barEl.style.width=`${timerTotal?((timerRemaining/timerTotal)*100):0}%`;
     if(timerRemaining<=5)barEl.classList.add('urgent');else barEl.classList.remove('urgent');
-  };
-  upd();
-  timerTick=setInterval(()=>{
-    timerRemaining--;upd();
-    if(timerRemaining<=0){
-      clearInterval(timerTick);timerTick=null;
+    if(timerRemaining<=0&&timerEndAt){
+      clearInterval(timerTick);timerTick=null;timerUpd=null;timerEndAt=0;
       mini.classList.remove('active');
       playBeep();vibrateDevice();
+      showToast('⏰ Temps écoulé !');
     }
-  },1000);
+  };
+  timerUpd=upd;
+  upd();
+  timerTick=setInterval(upd,200);
 }
 
 function skipTimer(){
   if(timerTick){clearInterval(timerTick);timerTick=null;}
+  timerUpd=null;
   document.getElementById('mini-timer').classList.remove('active');
 }
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden){
+    if(timerUpd)timerUpd(); // recalage immédiat au retour
+    if(ws.active)acquireWakeLock();
+  }
+});
 
 function playBeep(){
   try{
-    const ctx=new(window.AudioContext||window.webkitAudioContext)();
+    ensureAudio();
+    const ctx=audioCtx; if(!ctx)return;
     [[880,0,.15],[1100,.2,.15],[1320,.4,.25]].forEach(([f,s,d])=>{
       const o=ctx.createOscillator(),g=ctx.createGain();
       o.connect(g);g.connect(ctx.destination);
@@ -1300,11 +1711,12 @@ function vibrateDevice(){try{navigator.vibrate&&navigator.vibrate([200,100,200])
 // FINISH
 // ============================================================
 function confirmCloseWorkout(){
-  if(ws.completed.length>0&&!confirm('Abandonner la séance ? La progression sera perdue.'))return;
+  if((ws.completed.length>0||loadDraft())&&!confirm('Abandonner la séance ? Le brouillon en cours sera effacé.'))return;
   clearWorkout();
 }
 function clearWorkout(){
   if(ws.woTimer)clearInterval(ws.woTimer);skipTimer();
+  ws.active=false;clearDraft();releaseWakeLock();
   document.getElementById('workout-overlay').classList.remove('active');
 }
 
@@ -1314,20 +1726,40 @@ function clearWorkout(){
 // ============================================================
 const MAX_LEVEL = 100;
 
-function xpForLevel(n){
-  // Exponential curve: level 100 ≈ 50000 XP with streaks/bonuses
-  return Math.round(500 * Math.pow(n / 100, 1.8));
+// Courbe pensée pour le rythme réel (~200-240 XP/semaine avec
+// badminton) : niveau 2 en ~1 semaine, 10 en ~2 mois, 25 en
+// ~6 mois, 50 en ~1 an, 100 en ~2,5-3 ans. Seuils cumulés directs.
+function xpThresholdForLevel(n){
+  if(n<=1)return 0;
+  const x=n-1;
+  return Math.round(150*x + 12*Math.pow(x,1.6));
 }
-
-function totalXpForLevel(n){
-  let total = 0;
-  for(let i = 1; i < n; i++) total += xpForLevel(i);
-  return total;
+function xpForLevel(n){return xpThresholdForLevel(n+1)-xpThresholdForLevel(n);}
+function totalXpForLevel(n){return xpThresholdForLevel(n);}
+const XP_THRESHOLDS=[0];
+for(let i=1;i<=MAX_LEVEL;i++)XP_THRESHOLDS.push(xpThresholdForLevel(i+1));
+// Migration depuis l'ancienne courbe sans perte de niveau : on
+// crédite l'écart d'XP nécessaire pour garder niveau et progression.
+function migrateXpCurve(){
+  if((state.xpCurveVersion||0)>=2)return;
+  state.xpCurveVersion=2;
+  if(!(state.xp>0))return;
+  const oldInc=i=>Math.round(500*Math.pow(i/100,1.8));
+  const oldCum=[0];for(let i=1;i<=MAX_LEVEL;i++)oldCum.push(oldCum[i-1]+oldInc(i));
+  let oldLevel=1;
+  for(let i=MAX_LEVEL;i>=1;i--){if(state.xp>=oldCum[i]){oldLevel=Math.min(i+1,MAX_LEVEL);break;}}
+  const oldBase=oldCum[oldLevel-1]||0, oldNext=oldCum[oldLevel]||oldBase+1;
+  const frac=oldNext>oldBase?Math.min(1,Math.max(0,(state.xp-oldBase)/(oldNext-oldBase))):0;
+  const newBase=xpThresholdForLevel(oldLevel);
+  const newNext=xpThresholdForLevel(Math.min(MAX_LEVEL,oldLevel+1));
+  const target=Math.round(newBase+frac*Math.max(0,newNext-newBase));
+  if(target>state.xp){
+    const delta=target-state.xp;
+    state.xp=target;
+    if(!state.xpLog)state.xpLog=[];
+    state.xpLog.push({date:new Date().toISOString(),xp:state.xp,delta,reason:'migration courbe XP (niveau préservé)'});
+  }
 }
-
-// Precompute cumulative XP thresholds for all levels
-const XP_THRESHOLDS = [0]; // index = level, value = cumulative XP needed
-for(let i = 1; i <= MAX_LEVEL; i++) XP_THRESHOLDS.push(XP_THRESHOLDS[i-1] + xpForLevel(i));
 
 function getLevelFromXp(xp){
   for(let i = MAX_LEVEL; i >= 1; i--){
@@ -1391,19 +1823,11 @@ function awardXp(baseAmount, reason){
   }
   if(bonusXp > 0){
     state.xp += bonusXp;
+    state.xpLog.push({date:new Date().toISOString(),xp:state.xp,delta:bonusXp,reason:'bonus de niveau'});
+    if(state.xpLog.length>200) state.xpLog=state.xpLog.slice(-200);
   }
   state.level = getLevelFromXp(state.xp);
   return {earned, mult, bonusXp, oldLevel, newLevel: state.level, levelUp: state.level > oldLevel};
-}
-
-function penalizeXp(amount){
-  const prog = xpProgress(state.xp);
-  // Never drop below current level floor
-  const floor = XP_THRESHOLDS[prog.level - 1];
-  state.xp = Math.max(floor, state.xp - amount);
-  state.level = getLevelFromXp(state.xp);
-  if(!state.xpLog) state.xpLog=[];
-  state.xpLog.push({date:new Date().toISOString(),xp:state.xp,delta:-amount,reason:'malus'});
 }
 
 // ============================================================
@@ -1414,11 +1838,13 @@ function startChallenge(rewardText, stakeText){
     alert('Un challenge est déjà en cours !');
     return;
   }
+  const monday=new Date();monday.setHours(0,0,0,0);
+  monday.setDate(monday.getDate()-((monday.getDay()+6)%7));
   state.challenge = {
-    startDate: new Date().toISOString(),
+    startDate: monday.toISOString(),anchor:'monday',
     rewardText,
-    stakeText,
-    weeklyTarget: 3, // 3 séances/semaine
+    stakeText:stakeText||'Aucun malus — on repart proprement.',
+    weeklyTarget: getWeeklyGoal(), // objectif hebdomadaire réglable (défaut 1 séance/semaine)
     weeks: 4,        // 4 semaines = 30j
     progress: [],    // [{weekKey, count}]
     completed: false,
@@ -1436,12 +1862,21 @@ function getChallengeWeekProgress(){
   const msPerWeek = 7 * 24 * 3600 * 1000;
   const weeks = [];
   for(let w = 0; w < state.challenge.weeks; w++){
-    const weekStart = new Date(start.getTime() + w * msPerWeek);
-    const weekEnd = new Date(weekStart.getTime() + msPerWeek);
+    let weekStart,weekEnd;
+    if(state.challenge.anchor==='monday'){
+      weekStart=new Date(start);weekStart.setDate(start.getDate()+w*7);
+      weekEnd=new Date(weekStart);weekEnd.setDate(weekStart.getDate()+7);
+    }else{
+      weekStart=new Date(start.getTime() + w * msPerWeek);
+      weekEnd=new Date(weekStart.getTime() + msPerWeek);
+    }
     const key = getWeekKey(weekStart);
     const sessions = state.history.filter(h => {
       const d = new Date(h.date);
-      return d >= weekStart && d < weekEnd && !h.partial;
+      // Seules les séances de renforcement A/B comptent pour le défi :
+      // le badminton rapporte son XP en bonus, il n'est pas exigé et
+      // ne remplace pas la séance hebdomadaire.
+      return d >= weekStart && d < weekEnd && (h.type==='A'||h.type==='B') && !h.partial;
     }).length;
     const isPast = weekEnd < now;
     const isCurrent = weekStart <= now && now < weekEnd;
@@ -1458,32 +1893,29 @@ function checkChallenge(){
   const start = new Date(state.challenge.startDate);
   const end = new Date(start.getTime() + state.challenge.weeks * 7 * 24 * 3600 * 1000);
 
-  // Check failed weeks (past weeks with < target)
-  const failedWeeks = weeks.filter(w => w.isPast && w.sessions < w.target);
-  if(failedWeeks.length > 0){
-    state.challenge.failed = true;
-    penalizeXp(200);
-    saveState();
-    showChallengeResult(false);
-    return;
-  }
-
-  // Check if all weeks done successfully
-  if(now >= end){
-    const allPassed = weeks.every(w => w.sessions >= w.target);
-    if(allPassed){
+  // Aucune pénalité d'échec, et pas d'élimination en cours de route :
+  // le défi se juge au total à la fin des 4 semaines, pour laisser
+  // la place à une semaine décalée sans tout perdre.
+  const totalNeeded = state.challenge.weeks * state.challenge.weeklyTarget;
+  // Total plafonné par semaine, comme l'affichage : 4 séances en une
+  // semaine ne valident pas un défi 1×4.
+  const totalDone = weeks.reduce((a, w) => a + Math.min(w.sessions, w.target), 0);
+  if(totalDone >= totalNeeded || now >= end){
+    if(totalDone >= totalNeeded){
       state.challenge.completed = true;
       awardXp(500, 'Challenge 30j réussi !');
-      saveState();
-      showChallengeResult(true);
+    } else {
+      state.challenge.failed = true; // sans malus XP
     }
+    saveState();
+    showChallengeResult(state.challenge.completed);
   }
 }
 
 function showChallengeResult(success){
   const msg = success
-    ? '🏆 Challenge réussi ! +500 XP bonus !\nTu mérites ta récompense : ' + state.challenge.rewardText
-    : '😔 Challenge échoué. -200 XP.\nN\'oublie pas ton engagement : ' + state.challenge.stakeText;
+    ? '🏆 Challenge réussi ! +500 XP de base (× multiplicateur) !\nTu mérites ta récompense : ' + state.challenge.rewardText
+    : 'Challenge terminé sans atteindre l\'objectif — aucun malus XP, on repart la semaine prochaine.\nTon engagement : ' + state.challenge.stakeText;
   alert(msg);
   renderChallenge();
 }
@@ -1511,7 +1943,7 @@ function renderChallenge(){
       <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
         <div>
           <div style="font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em">Challenge 30j en cours</div>
-          <div style="font-family:'Fraunces',serif;font-size:20px;font-weight:900;margin-top:4px">3 séances/semaine</div>
+          <div style="font-family:'Fraunces',serif;font-size:20px;font-weight:900;margin-top:4px">${state.challenge.weeklyTarget} séance${state.challenge.weeklyTarget>1?'s':''}/semaine</div>
         </div>
         <div style="text-align:right">
           <div style="font-family:'Fraunces',serif;font-size:24px;font-weight:900;color:var(--coral)">${daysLeft}j</div>
@@ -1527,14 +1959,14 @@ function renderChallenge(){
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px">
         ${weeks.map(w => {
           const ok = w.sessions >= w.target;
-          const failed = w.isPast && !ok;
-          const bg = ok ? '#DCFCE7' : failed ? '#FEE2E2' : w.isCurrent ? '#EFF6FF' : 'var(--bg)';
-          const col = ok ? '#166534' : failed ? '#991B1B' : w.isCurrent ? 'var(--blue)' : 'var(--muted)';
-          const icon = ok ? '✅' : failed ? '❌' : w.isCurrent ? '⏳' : '○';
+          const missed = w.isPast && !ok;
+          const bg = ok ? '#DCFCE7' : missed ? '#FEF3C7' : w.isCurrent ? '#EFF6FF' : 'var(--bg)';
+          const col = ok ? '#166534' : missed ? '#92400E' : w.isCurrent ? 'var(--blue)' : 'var(--muted)';
+          const icon = ok ? '✅' : missed ? '○' : w.isCurrent ? '⏳' : '○';
           return `<div style="background:${bg};border-radius:10px;padding:8px;text-align:center">
             <div style="font-size:16px">${icon}</div>
             <div style="font-size:11px;font-weight:700;color:${col}">S${w.w}</div>
-            <div style="font-size:12px;color:${col}">${w.sessions}/${w.target}</div>
+            <div style="font-size:12px;color:${col}">${w.sessions}/${w.target}</div><div style="font-size:10px;color:${col}">${(()=>{const d=new Date(start);d.setDate(d.getDate()+(w.w-1)*7);return d.getDate()+'/'+(d.getMonth()+1);})()}</div>
           </div>`;
         }).join('')}
       </div>
@@ -1542,13 +1974,14 @@ function renderChallenge(){
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px">
         <div style="background:#DCFCE7;border-radius:10px;padding:10px">
           <div style="font-weight:700;color:#166534;margin-bottom:2px">🎁 Si tu réussis</div>
-          <div style="color:#166534">${state.challenge.rewardText}</div>
+          <div style="color:#166534">${escHtml(state.challenge.rewardText)}</div>
         </div>
         <div style="background:#FEF3C7;border-radius:10px;padding:10px">
           <div style="font-weight:700;color:#92400E;margin-bottom:2px">⚠️ Si tu rates</div>
-          <div style="color:#92400E">${state.challenge.stakeText}</div>
+          <div style="color:#92400E">${escHtml(state.challenge.stakeText)}</div>
         </div>
       </div>
+      <button class="btn" style="margin-top:14px;width:100%;justify-content:center;background:var(--bg);color:var(--muted)" onclick="cancelChallenge()">Abandonner le défi (sans malus)</button>
     </div>`;
 }
 
@@ -1556,55 +1989,67 @@ function renderChallengeStart(){
   const prevFailed = state.challenge && state.challenge.failed;
   const prevSuccess = state.challenge && state.challenge.completed;
   const badge = prevSuccess ? '<div style="background:#DCFCE7;color:#166534;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:13px">🏆 Challenge précédent réussi ! Lance le prochain.</div>' :
-                prevFailed ? '<div style="background:#FEE2E2;color:#991B1B;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:13px">Tu as raté le dernier. Cette fois, tiens bon.</div>' : '';
+                prevFailed ? '<div style="background:#FEF3C7;color:#92400E;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:13px">Le dernier défi n\'a pas atteint l\'objectif — aucun malus, on repart proprement.</div>' : '';
   return `
     <div class="card" style="margin-bottom:16px">
       <div style="font-family:'Fraunces',serif;font-size:20px;font-weight:900;margin-bottom:4px">Challenge 30j 🎯</div>
-      <div style="font-size:13px;color:var(--muted);margin-bottom:16px">3 séances/semaine pendant 4 semaines. Carotte et bâton.</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:16px">${getWeeklyGoal()} séance${getWeeklyGoal()>1?'s':''} de renforcement/semaine pendant 4 semaines. Récompense si tu réussis, aucun malus XP si tu rates. Le badminton compte en bonus, pas dans le défi.</div>
       ${badge}
-      <div style="margin-bottom:12px">
+      <details class="challenge-details"><summary>Lancer un défi de 4 semaines</summary>
+      <div style="margin:14px 0 12px">
         <label style="font-size:12px;font-weight:700;color:var(--muted);display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em">🎁 Ta récompense si tu réussis</label>
         <input id="challenge-reward" type="text" placeholder="Ex: Anneaux de gym, sortie resto..." style="width:100%;box-sizing:border-box;border:2px solid var(--border);border-radius:10px;padding:10px 12px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;background:var(--bg)">
       </div>
       <div style="margin-bottom:16px">
-        <label style="font-size:12px;font-weight:700;color:var(--muted);display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em">⚠️ Ton engagement si tu rates</label>
-        <input id="challenge-stake" type="text" placeholder="Ex: Inviter ma copine au restau + fleurs" style="width:100%;box-sizing:border-box;border:2px solid var(--border);border-radius:10px;padding:10px 12px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;background:var(--bg)">
+        <label style="font-size:12px;font-weight:700;color:var(--muted);display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em">🤝 Ton engagement si tu rates (sans malus XP)</label>
+        <input id="challenge-stake" type="text" placeholder="Optionnel — aucun malus XP si tu rates" style="width:100%;box-sizing:border-box;border:2px solid var(--border);border-radius:10px;padding:10px 12px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;background:var(--bg)">
       </div>
       <button class="btn btn-g" style="width:100%;justify-content:center" onclick="launchChallenge()">🚀 Lancer le challenge</button>
+      </details>
     </div>`;
 }
 
+function cancelChallenge(){if(!confirm('Abandonner le défi en cours ? Aucun malus XP.'))return;state.challenge=null;saveState();renderChallenge();showToast('Défi abandonné, sans malus');}
 function launchChallenge(){
   const reward = document.getElementById('challenge-reward')?.value.trim();
   const stake = document.getElementById('challenge-stake')?.value.trim();
-  if(!reward || !stake){ showToast('Remplis les deux champs !'); return; }
+  if(!reward){ showToast('Choisis une récompense !'); return; }
   startChallenge(reward, stake);
 }
 
 function finishWorkout(){
-  if(ws.completed.length<3)return;
+  if(!ws.active||ws.completed.length<1)return;
+  ws.active=false; // anti double-tap : un seul enregistrement
   const sess=SESSIONS[ws.type];
 
-  // Save reps
+  // Save reps : exercices cochés uniquement, toutes les séries
+  // affichées (S4 comprise), étiquetées au palier courant pour que
+  // la progression reste stricte et traçable.
   sess.exercises.forEach(ex=>{
-    const vals=[1,2,3].map(i=>{
-      const el=document.getElementById(`rep-${ex.id}-${i}`);
+    if(!ws.completed.includes(ex.id))return;
+    const nSets=effectiveSets(ex);
+    const vals=Array.from({length:nSets},(_,i)=>{
+      const el=document.getElementById(`rep-${ex.id}-${i+1}`);
       return el?parseInt(el.value)||0:0;
-    }).filter(v=>v>0);
-    if(vals.length){
+    });
+    if(vals.some(v=>v>0)){
       if(!state.repsHistory[ex.id])state.repsHistory[ex.id]=[];
-      state.repsHistory[ex.id].push({date:new Date().toISOString(),reps:vals});
-      if(state.repsHistory[ex.id].length>20)state.repsHistory[ex.id]=state.repsHistory[ex.id].slice(-20);
+      state.repsHistory[ex.id].push({
+        date:new Date().toISOString(),reps:vals,
+        step:(state.progressionStep&&state.progressionStep[ex.id])||0,
+        sets:nSets,light:!!ws.light
+      });
+      if(state.repsHistory[ex.id].length>30)state.repsHistory[ex.id]=state.repsHistory[ex.id].slice(-30);
     }
   });
 
   const duration=Math.max(1,Math.floor((Date.now()-ws.startTime)/60000));
   const isPartial=ws.completed.length<sess.exercises.length;
-  const record={type:ws.type,date:new Date().toISOString(),duration,exercises:ws.completed.length,total:sess.exercises.length,partial:isPartial};
+  const record={id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),type:ws.type,date:new Date().toISOString(),day:todayKey(),duration,exercises:ws.completed.length,total:sess.exercises.length,partial:isPartial,light:!!ws.light};
   state.history.push(record);
 
   // Award XP
-  const baseXp = isPartial ? 50 : 100;
+  const baseXp = isPartial ? (ws.completed.length>=3?50:25) : 100;
   const xpResult = awardXp(baseXp, 'séance');
 
   const progBonus = 0; // XP progression handled by checkProgressionAdvance only
@@ -1614,15 +2059,16 @@ function finishWorkout(){
 
   // Check exercise progressions
   const advancedExercises = checkProgressionAdvance(ws.type);
+  let progXpResult=null;
   if(advancedExercises.length > 0){
     applyProgressionToSessions(); // update SESSIONS live
-    awardXp(50 * advancedExercises.length, 'progression avancée');
+    progXpResult=awardXp(50 * advancedExercises.length, 'progression avancée');
   }
 
   const newBadges=checkBadges();
   saveState();
   clearWorkout();
-  showCompletion(record, newBadges, xpResult, progBonus, advancedExercises);
+  showCompletion(record, newBadges, xpResult, progXpResult?progXpResult.earned+(progXpResult.bonusXp||0):0, advancedExercises);
   if(state.notifications)scheduleAlarms();
 }
 
@@ -1639,13 +2085,13 @@ function checkBadges(){
 function showCompletion(rec, newBadges, xpResult, progBonus, advancedExercises){
   const streak=computeStreak();
   const prog = xpProgress(state.xp);
-  const titles=rec.partial?['Bien joué ! 💪','Partiel mais présent !']:['Séance dans la boîte 🎉','Bravo, Boris ! 💪','Encore une victoire !'];
+  const titles=rec.partial?['Début enregistré 💪','C\'est déjà fait'] :['Séance dans la boîte 🎉','Bravo, Boris ! 💪','Encore une victoire !'];
   document.getElementById('c-title').textContent=titles[Math.floor(Math.random()*titles.length)];
   document.getElementById('c-sub').textContent=rec.partial?`${rec.exercises}/${rec.total} exercices · ${rec.duration} min`:`${SESSIONS[rec.type].name} · ${rec.duration} min · Séance ${rec.type}`;
 
   const multBadge = xpResult && xpResult.mult > 1 ? `<span style="font-size:11px;background:#FEF9C3;color:#92400E;border-radius:50px;padding:2px 8px;font-weight:700">×${xpResult.mult} streak</span>` : '';
   const xpEarned = xpResult ? xpResult.earned : 0;
-  const bonusXpStr = (xpResult && xpResult.bonusXp > 0) ? ` + ${xpResult.bonusXp} bonus palier` : '';
+  const bonusXpStr = (xpResult && xpResult.bonusXp > 0) ? ` + ${xpResult.bonusXp} bonus niveau` : '';
   const levelUpBadge = xpResult && xpResult.levelUp ? `<div class="c-badge" style="background:linear-gradient(135deg,#F59E0B,#D97706)"><div class="c-badge-icon">⬆️</div><div class="c-badge-text"><strong>Niveau ${prog.level} !</strong><span>${LEVEL_TITLES[prog.level]}</span></div></div>` : '';
 
   document.getElementById('c-stats').innerHTML=`
@@ -1656,7 +2102,7 @@ function showCompletion(rec, newBadges, xpResult, progBonus, advancedExercises){
   // XP earned display
   const xpSection = `<div style="background:linear-gradient(135deg,#1E3A5F,#1E40AF);border-radius:14px;padding:14px 16px;margin:12px 0;color:#fff;text-align:center">
     <div style="font-size:11px;opacity:.8;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px">XP gagnée</div>
-    <div style="font-family:'Fraunces',serif;font-size:28px;font-weight:900">+${xpEarned}${progBonus>0?' +'+progBonus:''}${bonusXpStr?'<span style="font-size:14px">'+bonusXpStr+'</span>':''} XP</div>
+    <div style="font-family:'Fraunces',serif;font-size:28px;font-weight:900">+${xpEarned}${progBonus>0?' + '+progBonus+' progression':''}${bonusXpStr?'<span style="font-size:14px">'+bonusXpStr+'</span>':''} XP</div>
     <div style="margin-top:6px;display:flex;align-items:center;justify-content:center;gap:8px">${multBadge}</div>
     <div style="margin-top:10px;background:rgba(255,255,255,.15);border-radius:50px;height:6px;overflow:hidden">
       <div style="background:#fff;height:100%;border-radius:50px;width:${prog.pct}%;transition:width .8s ease"></div>
@@ -1673,9 +2119,11 @@ function showCompletion(rec, newBadges, xpResult, progBonus, advancedExercises){
     </div>`
   ).join('');
   document.getElementById('c-badges').innerHTML = xpSection + levelUpBadge + progAdvHtml + newBadges.map(b=>`<div class="c-badge"><div class="c-badge-icon">${b.icon}</div><div class="c-badge-text"><strong>Badge débloqué !</strong><span>${b.label}</span></div></div>`).join('');
-  const nextType=rec.type==='A'?'B':'A';
+  const weekly=getWeeklyProgress();
+  const weekLine=weekly.reached?'Semaine tenue ✅':rec.partial?'Partiel enregistré — rattrapage possible jusqu\'à dimanche, même séance à compléter':'Encore '+Math.max(0,weekly.goal-weekly.done)+' séance(s) cette semaine';
+  const nextType=rec.partial?rec.type:(rec.type==='A'?'B':'A');
   const nextDay=getNextTrainingDay();
-  document.getElementById('c-next').textContent=nextDay?`${nextDay.label} — Séance ${nextType} · ${SESSIONS[nextType].name}`:`Séance ${nextType} · ${SESSIONS[nextType].name}`;
+  document.getElementById('c-next').textContent=rec.partial?'Même séance à compléter d\'ici dimanche, quand ça te convient.':weekLine+' · '+(nextDay?`${nextDay.label} — Séance ${nextType} · ${SESSIONS[nextType].name}`:`Séance ${nextType} · ${SESSIONS[nextType].name}`);
   document.getElementById('completion-overlay').classList.add('active');
   if(!rec.partial)launchConfetti();
 }
@@ -1708,7 +2156,7 @@ function renderProgramme(){
   ['A','B'].forEach(type=>{
     const sess=SESSIONS[type];
     const cont=document.getElementById('prog-'+type);
-    cont.innerHTML=`<div style="background:linear-gradient(135deg,${sess.color},${darken(sess.color,35)});border-radius:var(--r);padding:20px;margin-bottom:12px;color:#fff"><div style="opacity:.8;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">S\u00e9ance ${type}</div><div style="font-family:'Fraunces',serif;font-size:22px;font-weight:900;margin-bottom:4px">${sess.name}</div><div style="opacity:.85;font-size:13px">${sess.exercises.length} exercices \u00b7 ~40 min</div></div>`;
+    cont.innerHTML=`<div style="background:linear-gradient(135deg,${sess.color},${darken(sess.color,35)});border-radius:var(--r);padding:20px;margin-bottom:12px;color:#fff"><div style="opacity:.8;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">S\u00e9ance ${type}</div><div style="font-family:'Fraunces',serif;font-size:22px;font-weight:900;margin-bottom:4px">${sess.name}</div><div style="opacity:.85;font-size:13px">${sess.exercises.length} exercices \u00b7 ~30 min</div></div>`;
     sess.exercises.forEach((ex,i)=>{
       const d=document.createElement('div');d.className='prog-ex';
       const techList=ex.technique.map(t=>`<li style="margin-bottom:6px">${t}</li>`).join('');
@@ -1773,7 +2221,7 @@ function renderXpSuivi(){
 
 function updateSuivi(){
   document.getElementById('suivi-streak').textContent=computeStreak()+'🔥';
-  document.getElementById('suivi-total').textContent=state.history.length;
+  document.getElementById('suivi-total').textContent=state.history.filter(h=>h.type==='A'||h.type==='B').length;
   document.getElementById('suivi-a').textContent=state.history.filter(h=>h.type==='A').length;
   document.getElementById('suivi-b').textContent=state.history.filter(h=>h.type==='B').length;
   renderRepsGraph();renderWeekGraph();renderBadges();renderHistory();
@@ -1827,31 +2275,32 @@ function renderWeekGraph(){
     weeks.push({key:getWeekKey(base),weeksAgo:i});
   }
   weeks.forEach(({key,weeksAgo})=>{
-    const inWeek=state.history.filter(h=>getWeekKey(new Date(h.date))===key);
-    const sA=inWeek.filter(h=>h.type==='A').length;
-    const sB=inWeek.filter(h=>h.type==='B').length;
+    const inWeek=state.history.filter(h=>recordWeekKey(h)===key);
+    const sA=inWeek.filter(h=>h.type==='A'&&!h.partial).length;
+    const sB=inWeek.filter(h=>h.type==='B'&&!h.partial).length;
+    const sP=inWeek.filter(h=>(h.type==='A'||h.type==='B')&&h.partial).length;
     const sE=inWeek.filter(h=>h.type==='EXT').length;
-    const total=sA+sB+sE;
-    // hauteur : objectif 2 séances/sem = 100%. Min 12% si au moins 1 séance pour rester lisible.
-    const pct=total>0?Math.max(12,Math.min(100,(total/2)*100)):4;
-    const bg=sA>0&&sB>0?'linear-gradient(to top,var(--green),var(--blue))':sA>0?'var(--green)':sB>0?'var(--blue)':sE>0?'var(--coral)':'var(--border)';
+    const total=sA+sB;
+    // hauteur : objectif hebdomadaire réglable = 100% (séances A/B
+    // complètes). Partielle ou activité externe seule : petit repère.
+    const pct=total>0?Math.max(12,Math.min(100,(total/getWeeklyGoal())*100)):((sP+sE)>0?12:4);
+    const bg=sA>0&&sB>0?'linear-gradient(to top,var(--green),var(--blue))':sA>0?'var(--green)':sB>0?'var(--blue)':sP>0?'var(--yellow)':sE>0?'var(--coral)':'var(--border)';
     const isCur=weeksAgo===0;
     // label = date du lundi (début de semaine). key est déjà "YYYY-MM-DD" du lundi local.
     const [, mo, da]=key.split('-');
     const label=isCur?'Cette sem.':parseInt(da,10)+'/'+parseInt(mo,10);
     const col=document.createElement('div');col.className='week-col';
     col.style=isCur?'font-weight:700':'';
-    col.innerHTML='<div class="week-count" style="'+(isCur?'color:var(--green)':'')+'">'+(total>0?total:'')+'</div><div class="week-bar" style="height:'+pct+'%;background:'+bg+';opacity:'+(isCur?'1':total>0?'.85':'.7')+'"></div><div class="week-label" style="'+(isCur?'color:var(--green);font-weight:700':'')+'">'+label+'</div>';
+    col.innerHTML='<div class="week-count" style="'+(isCur?'color:var(--green)':'')+'">'+(total>0?total:(sP>0?'⚡':''))+'</div><div class="week-bar" style="height:'+pct+'%;background:'+bg+';opacity:'+(isCur?'1':total>0?'.85':'.7')+'"></div><div class="week-label" style="'+(isCur?'color:var(--green);font-weight:700':'')+'">'+label+'</div>';
     wb.appendChild(col);
   });
 }
 
 function renderBadges(){
   const wrap=document.getElementById('badges-display');
-  wrap.innerHTML=state.earnedBadges.map(id=>{
-    const b=BADGE_DEFS.find(x=>x.id===id);
-    return b?`<div class="badge"><span class="badge-icon">${b.icon}</span>${b.label}</div>`:'';
-  }).join('')||'<div style="color:var(--muted);font-size:13px">Complete ta première séance pour débloquer des badges !</div>';
+  const earned=state.earnedBadges.map(id=>{const b=BADGE_DEFS.find(x=>x.id===id);return b?`<div class="badge" title="${b.desc}"><span class="badge-icon">${b.icon}</span>${b.label}</div>`:'';}).join('');
+  const next=BADGE_DEFS.filter(b=>!state.earnedBadges.includes(b.id)).slice(0,3).map(b=>`<div class="badge" style="opacity:.55" title="${b.desc}"><span class="badge-icon">${b.icon}</span>Prochain : ${b.label}</div>`).join('');
+  wrap.innerHTML=(earned||'<div style="color:var(--muted);font-size:13px;width:100%">Complète ta première séance pour débloquer des badges !</div>')+next;
 }
 
 function renderHistory(){
@@ -1863,26 +2312,45 @@ function renderHistory(){
   [...state.history].reverse().forEach(h=>{
     const d=new Date(h.date);
     const div=document.createElement('div');div.className='history-item';
-    div.innerHTML=`<div class="h-badge" style="background:${h.type==='A'?'var(--green)':h.type==='B'?'var(--blue)':'var(--coral)'}"> ${h.type==='EXT'?'🏃':'S'+h.type}</div><div class="h-info"><div class="h-name">${h.external?h.activityName:(SESSIONS[h.type]?.name||h.type)}${h.partial?' <span style="color:var(--yellow);font-size:11px">⚡</span>':''}</div><div class="h-date">${DN[d.getDay()]} ${d.getDate()} ${MN[d.getMonth()]} ${d.getFullYear()}</div><div class="h-dur">${h.external?'Activité externe':''+h.duration+' min · '+h.exercises+'/'+(h.total||6)+' exercices'}</div></div>`;
+    div.innerHTML=`<div class="h-badge" style="background:${h.type==='A'?'var(--green)':h.type==='B'?'var(--blue)':'var(--coral)'}"> ${h.type==='EXT'?'🏃':'S'+h.type}</div><div class="h-info"><div class="h-name">${h.external?escHtml(h.activityName||'Activité'):(SESSIONS[h.type]?.name||escHtml(h.type))}${h.partial?' <span style="color:var(--yellow);font-size:11px">⚡</span>':''}</div><div class="h-date">${DN[d.getDay()]} ${d.getDate()} ${MN[d.getMonth()]} ${d.getFullYear()}</div><div class="h-dur">${h.external?'Activité externe':''+h.duration+' min · '+h.exercises+'/'+(h.total||6)+' exercices'}</div></div>`;
+        const del=document.createElement('button');del.textContent='🗑';del.setAttribute('aria-label','Supprimer cette entrée');del.style.cssText='border:none;background:transparent;font-size:16px;cursor:pointer;min-width:44px;min-height:44px';del.onclick=()=>deleteHistoryEntry(h.id);div.appendChild(del);
     list.appendChild(div);
   });
 }
+function deleteHistoryEntry(id){if(!confirm('Supprimer cette entrée de l\'historique ? XP et badges déjà gagnés ne seront pas recalculés.'))return;state.history=state.history.filter(h=>h.id!==id);saveState();updateToday();renderSuivi();showToast('Entrée supprimée');}
 
 // ============================================================
 // SETTINGS
 // ============================================================
 function loadSettings(){
   document.getElementById('name-input').value=state.name||'';
-  document.querySelectorAll('.day-toggle').forEach(b=>b.classList.toggle('active',state.trainingDays.includes(parseInt(b.dataset.day))));
-  document.getElementById('notif-time').value=state.notifTime||'19:00';
+  document.querySelectorAll('.goal-toggle').forEach(b=>b.classList.toggle('active',parseInt(b.dataset.goal)===getWeeklyGoal()));
+  document.querySelectorAll('#days-grid .day-toggle').forEach(b=>b.classList.toggle('active',state.trainingDays.includes(parseInt(b.dataset.day))));
+  document.getElementById('notif-time').value=state.notifTime||'17:30';
+  const expSub=document.getElementById('export-sub');
+  if(expSub){
+    const last=state.lastExportAt?new Date(state.lastExportAt):null;
+    const stale=!last||(Date.now()-last.getTime()>30*24*3600*1000);
+    expSub.textContent=stale&&state.history.length
+      ? '⚠️ Pense à exporter : c\'est ta seule sauvegarde hors téléphone'
+      : 'Export JSON daté de l\'historique';
+  }
   updateNotifUI();
 }
 function saveName(){state.name=document.getElementById('name-input').value.trim();saveState();updateToday();}
 function toggleDay(btn){
   const day=parseInt(btn.dataset.day);
+  if(btn.classList.contains('active')&&state.trainingDays.length<=1){showToast('Garde au moins un jour de séance');return;}
   btn.classList.toggle('active');
   state.trainingDays=btn.classList.contains('active')?[...state.trainingDays,day].sort():state.trainingDays.filter(d=>d!==day);
   saveState();updateToday();if(state.notifications)scheduleAlarms();
+}
+function setWeeklyGoal(n){
+  state.weeklyGoal=Math.min(7,Math.max(1,parseInt(n,10)||WEEKLY_GOAL_DEFAULT));
+  // Un défi en cours suit le nouvel objectif, sans pénalité rétroactive.
+  if(state.challenge&&!state.challenge.completed&&!state.challenge.failed)state.challenge.weeklyTarget=state.weeklyGoal;
+  saveState();loadSettings();renderChallenge();updateToday();
+  showToast('Objectif : '+state.weeklyGoal+' séance'+(state.weeklyGoal>1?'s':'')+'/semaine 🎯');
 }
 function saveNotifTime(){state.notifTime=document.getElementById('notif-time').value;saveState();if(state.notifications){clearAlarms();scheduleAlarms();}}
 
@@ -1896,7 +2364,7 @@ function updateNotifUI(){
     sub.textContent=`Activé à ${state.notifTime}`;
     testRow.style.display='flex';
     const perm='Notification'in window?Notification.permission:'denied';
-    box.innerHTML=perm==='granted'?`<div style="background:#DCFCE7;color:#166534;border-radius:var(--rs);padding:12px 14px;margin-bottom:10px;font-size:13px;line-height:1.5">✅ Notifications actives à ${state.notifTime}</div>`:`<div style="background:#FEF9C3;color:#854D0E;border-radius:var(--rs);padding:12px 14px;margin-bottom:10px;font-size:13px">⚠️ Permission non accordée — active dans les réglages du navigateur.</div>`;
+    box.innerHTML=perm==='granted'?`<div style="background:#DCFCE7;color:#166534;border-radius:var(--rs);padding:12px 14px;margin-bottom:10px;font-size:13px;line-height:1.5">✅ Notifications actives à ${state.notifTime} — pour un rappel fiable app fermée, exporte aussi le .ics dans ton agenda.</div>`:`<div style="background:#FEF9C3;color:#854D0E;border-radius:var(--rs);padding:12px 14px;margin-bottom:10px;font-size:13px">⚠️ Permission non accordée — active dans les réglages du navigateur.</div>`;
   }else{sub.textContent='Désactivé';testRow.style.display='none';box.innerHTML='';}
 }
 function toggleNotif(){
@@ -1918,7 +2386,7 @@ async function sendTestNotif(){
 
   // Priorité : Service Worker (seule méthode qui marche sur Chrome Android)
   try{
-    const reg=await navigator.serviceWorker.getRegistration('/BODYFLOW/');
+    const reg=await navigator.serviceWorker.getRegistration();
     if(reg){
       await reg.showNotification(title,{body,icon:'/BODYFLOW/icon-192.png',tag:'bf-test',renotify:true});
       showToast('Notification envoyée 🔔');return;
@@ -1935,7 +2403,7 @@ async function sendTestNotif(){
 }
 
 function recoverFromOldStorage(){
-  const keys=['bodyflow_v112','bodyflow_v111','bodyflow_v110','bodyflow_v19','bodyflow_v18','bodyflow_v17'];
+  const keys=['bodyflow_v117','bodyflow_v116','bodyflow_v115','bodyflow_v114','bodyflow_v113','bodyflow_v112','bodyflow_v111','bodyflow_v110','bodyflow_v19','bodyflow_v18','bodyflow_v17',BACKUP_KEY];
   let recovered=false;
   for(const key of keys){
     try{
@@ -1962,14 +2430,10 @@ function recoverFromOldStorage(){
         updateToday();
         updateSuivi();
         recovered=true;
-      }else{
-        showToast(`Aucune nouvelle séance dans ${key}`);
-        recovered=true;
       }
-      break;
     }catch(e){}
   }
-  if(!recovered)showToast('Aucune donnée ancienne trouvée');
+  if(!recovered)showToast('Aucune nouvelle séance dans les anciennes copies');
 }
 
 
@@ -1985,14 +2449,20 @@ function showOtherActivityModal(){
   document.querySelectorAll('.activity-chip').forEach(c => c.classList.remove('selected'));
   const modal = document.getElementById('other-activity-modal');
   modal.style.display = 'flex';
-  // Prevent body scroll
   document.body.style.overflow = 'hidden';
+  const firstChip=modal.querySelector('.activity-chip');
+  if(firstChip)firstChip.focus();
 }
 
 function hideOtherActivityModal(){
   document.getElementById('other-activity-modal').style.display = 'none';
   document.body.style.overflow = '';
+  const btn=document.getElementById('other-activity-btn');
+  if(btn)btn.focus();
 }
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&document.getElementById('other-activity-modal').style.display==='flex')hideOtherActivityModal();
+});
 
 function selectChip(el, label){
   // Deselect all, select clicked
@@ -2011,6 +2481,11 @@ function onCustomActivityInput(val){
   }
 }
 
+function quickBadminton(){
+  selectedChipActivity='Badminton 🏸';
+  const c=document.getElementById('activity-custom');if(c)c.value='';
+  confirmOtherActivity();
+}
 function confirmOtherActivity(){
   const customVal = document.getElementById('activity-custom').value.trim();
   const activityName = customVal || selectedChipActivity;
@@ -2020,11 +2495,13 @@ function confirmOtherActivity(){
     return;
   }
 
+  if(state.history.some(h=>h.external&&h.day===todayKey()&&h.activityName===activityName)&&!confirm(activityName+' déjà enregistrée aujourd\'hui. L\'ajouter encore (+100 XP de base) ?'))return;
   // Record as external session
   const record = {
+    id:'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),
     type:'EXT',
     activityName,
-    date: new Date().toISOString(),
+    date: new Date().toISOString(),day:todayKey(),
     duration: 0,
     exercises: 0,
     total: 0,
@@ -2039,7 +2516,7 @@ function confirmOtherActivity(){
   // Check challenge
   checkChallenge();
 
-  // Check weekly penalty won't apply (session logged)
+  // Bonus XP uniquement : aucune pénalité hebdomadaire n'existe plus.
   const newBadges = checkBadges();
   saveState();
 
@@ -2052,47 +2529,56 @@ function confirmOtherActivity(){
 
 function showToast(msg){
   const t=document.createElement('div');
-  t.style.cssText='position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#1A1A1A;color:#fff;padding:12px 20px;border-radius:50px;font-size:13px;font-weight:600;z-index:999;white-space:nowrap;box-shadow:0 4px 20px rgba(0,0,0,.3)';
+  t.setAttribute('role','status');t.style.cssText='position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#1C211C;color:#fff;padding:13px 20px;border-radius:18px;font-size:14px;font-weight:600;z-index:999;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.3)';
   t.textContent=msg;document.body.appendChild(t);
   setTimeout(()=>t.remove(),3000);
 }
 // SW-based alarms — fonctionnent même app fermée
 let alarmTimeouts=[];
-function clearAlarms(){alarmTimeouts.forEach(t=>clearTimeout(t));alarmTimeouts=[];}
+function clearAlarms(){
+  alarmTimeouts.forEach(t=>clearTimeout(t));alarmTimeouts=[];
+  getActiveSW().then(sw=>{if(sw&&sw.active)sw.active.postMessage({type:'CANCEL_NOTIFICATIONS'});}).catch(()=>{});
+}
 
 async function getActiveSW(){
   if(!('serviceWorker'in navigator))return null;
-  const reg=await navigator.serviceWorker.getRegistration('/BODYFLOW/');
+  const reg=await navigator.serviceWorker.getRegistration();
   return reg&&reg.active?reg:null;
 }
 
 async function scheduleAlarms(){
-  clearAlarms();
-  if(!state.notifications||!state.trainingDays.length)return;
-  const[hh,mm]=(state.notifTime||'19:00').split(':').map(Number);
-  const now=new Date();
+  // Une seule liste envoyée au SW, qui remplace ses minuteurs :
+  // plus d'alarmes dupliquées à chaque replanification. Rappel
+  // honnête : un setTimeout de SW ne survit pas à la fermeture
+  // prolongée de l'app, le .ics reste le rappel fiable.
+  alarmTimeouts.forEach(t=>clearTimeout(t));alarmTimeouts=[];
   const sw=await getActiveSW();
-
+  if(!state.notifications||!state.trainingDays.length){
+    if(sw&&sw.active)sw.active.postMessage({type:'CANCEL_NOTIFICATIONS'});
+    return;
+  }
+  const[hh,mm]=(state.notifTime||'17:30').split(':').map(Number);
+  const now=new Date();
+  const type=getNextType();
+  const title='BodyFlow 💪 — Séance du jour !';
+  const body=`Séance ${type} · ${SESSIONS[type].name} · C'est l'heure !`;
+  const list=[];
   for(let off=0;off<7;off++){
     const d=new Date(now);d.setDate(now.getDate()+off);
     if(!state.trainingDays.includes(d.getDay()))continue;
     d.setHours(hh,mm,0,0);
     const delay=d.getTime()-now.getTime();
     if(delay<=0||delay>=7*24*3600*1000)continue;
-    const type=getNextType();
-    const title='BodyFlow 💪 — Séance du jour !';
-    const body=`Séance ${type} · ${SESSIONS[type].name} · C'est l'heure !`;
-
-    if(sw){
-      // Via Service Worker → fonctionne app fermée
-      sw.active.postMessage({type:'SCHEDULE_NOTIFICATION',delay,title,body});
-    }else{
-      // Fallback setTimeout → fonctionne onglet ouvert seulement
-      alarmTimeouts.push(setTimeout(()=>{
-        if(Notification.permission==='granted')
-          new Notification(title,{body,tag:'bf-workout',icon:'/BODYFLOW/icon-192.png'});
-      },delay));
-    }
+    if(off===0&&sessionDoneToday())continue;
+    list.push({delay,title,body});
+  }
+  if(sw&&sw.active){
+    sw.active.postMessage({type:'SCHEDULE_NOTIFICATIONS',list});
+  }else{
+    list.forEach(a=>alarmTimeouts.push(setTimeout(()=>{
+      if(Notification.permission==='granted')
+        new Notification(a.title,{body:a.body,tag:'bf-workout',icon:'/BODYFLOW/icon-192.png'});
+    },a.delay)));
   }
 }
 
@@ -2105,33 +2591,112 @@ function exportICS(){
   const byday=state.trainingDays.map(d=>dayMap[d]).join(',');
   const pad=n=>String(n).padStart(2,'0');
   const now=new Date();
-  const dtStamp=`${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}T${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}Z`;
-  const time=(state.notifTime||'19:00').replace(':','');
-  const dtStart=`${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}T${time}00`;
-  const uid=Math.random().toString(36).substr(2,9)+'@bodyflow';
-  const ics=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//BodyFlow v1.3//FR\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nX-WR-CALNAME:BodyFlow Entraînements\r\nX-WR-TIMEZONE:Europe/Zurich\r\nBEGIN:VEVENT\r\nUID:${uid}\r\nDTSTAMP:${dtStamp}\r\nDTSTART;TZID=Europe/Zurich:${dtStart}\r\nSUMMARY:💪 Séance BodyFlow\r\nDESCRIPTION:Séances A et B alternées · Poids du corps · ~40 min\r\nRRULE:FREQ=WEEKLY;BYDAY=${byday}\r\nDURATION:PT40M\r\nBEGIN:VALARM\r\nTRIGGER:-PT30M\r\nACTION:DISPLAY\r\nDESCRIPTION:💪 Séance dans 30 min — Prépare-toi !\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR`;
+  const dtStamp=now.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+  const time=(state.notifTime||'17:30').replace(':','');
+  // Premier jour d'entraînement à venir, heure locale Europe/Zurich.
+  const start=new Date(now);
+  for(let i=0;i<7;i++){const d=new Date(now);d.setDate(now.getDate()+i);
+    if(state.trainingDays.includes(d.getDay())){start.setTime(d.getTime());break;}}
+  const dtStart=`${start.getFullYear()}${pad(start.getMonth()+1)}${pad(start.getDate())}T${time}00`;
+  const vtz='BEGIN:VTIMEZONE\r\nTZID:Europe/Zurich\r\nBEGIN:DAYLIGHT\r\nTZOFFSETFROM:+0100\r\nTZOFFSETTO:+0200\r\nTZNAME:CEST\r\nDTSTART:19700329T020000\r\nRRULE:FREQ=YEARLY;BYDAY=-1SU;BYMONTH=3\r\nEND:DAYLIGHT\r\nBEGIN:STANDARD\r\nTZOFFSETFROM:+0200\r\nTZOFFSETTO:+0100\r\nTZNAME:CET\r\nDTSTART:19701025T030000\r\nRRULE:FREQ=YEARLY;BYDAY=-1SU;BYMONTH=10\r\nEND:STANDARD\r\nEND:VTIMEZONE\r\n';
+  const ics=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//BodyFlow//FR\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nX-WR-CALNAME:BodyFlow Entraînements\r\nX-WR-TIMEZONE:Europe/Zurich\r\n${vtz}BEGIN:VEVENT\r\nUID:bodyflow-weekly@bodyflow\r\nSEQUENCE:1\r\nDTSTAMP:${dtStamp}\r\nDTSTART;TZID=Europe/Zurich:${dtStart}\r\nSUMMARY:💪 Séance BodyFlow\r\nDESCRIPTION:Séances A et B alternées · Poids du corps · ~30 min\r\nRRULE:FREQ=WEEKLY;BYDAY=${byday}\r\nDURATION:PT30M\r\nBEGIN:VALARM\r\nTRIGGER:-PT30M\r\nACTION:DISPLAY\r\nDESCRIPTION:💪 Séance dans 30 min — Prépare-toi !\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR`;
   const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'})),download:'bodyflow.ics'});a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 }
-function exportData(){
-  const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'})),download:'bodyflow-backup.json'});a.click();
+async function exportData(){
+  const payload={app:'BodyFlow',schemaVersion:2,exportedAt:new Date().toISOString(),state};
+  const filename='bodyflow-backup-'+localDateKey(new Date())+'.json';
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  state.lastExportAt=new Date().toISOString();saveState();
+  try{
+    const file=new File([blob],filename,{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:'Sauvegarde BodyFlow'});
+      showToast('Sauvegarde partagée 💾');loadSettings();return;
+    }
+  }catch(e){if(e&&e.name==='AbortError')return;}
+  const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(blob),download:filename});a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  showToast('Sauvegarde exportée 💾');loadSettings();
+}
+function importDataFile(input){
+  const file=input.files&&input.files[0];
+  input.value='';
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    let parsed;
+    try{parsed=JSON.parse(reader.result);}catch(e){alert('Fichier illisible : ce n\'est pas un export BodyFlow valide.');return;}
+    const raw=(parsed&&parsed.app==='BodyFlow'&&parsed.state)?parsed.state:parsed;
+    if(!raw||typeof raw!=='object'||!Array.isArray(raw.history)){
+      alert('Fichier invalide : aucun historique BodyFlow trouvé. Rien n\'a été modifié.');return;
+    }
+    const incoming=normalizeState(raw);
+    const strength=incoming.history.filter(h=>h.type==='A'||h.type==='B').length;
+    const dates=incoming.history.map(h=>new Date(h.date)).sort((a,b)=>a-b);
+    const period=dates.length?(' du '+localDateKey(dates[0])+' au '+localDateKey(dates[dates.length-1])):'';
+    const choice=prompt(
+      'Sauvegarde trouvée : '+strength+' séance(s) renfo, '+incoming.xp+' XP'+period+'.\n\n'+
+      'Tape REMPLACER pour écraser les données actuelles, ou FUSIONNER pour combiner les deux historiques. Annuler = rien ne change.');
+    if(!choice)return;
+    const mode=choice.trim().toUpperCase();
+    if(mode!=='REMPLACER'&&mode!=='FUSIONNER'){alert('Choix non reconnu, rien n\'a été modifié.');return;}
+    try{localStorage.setItem('bodyflow_backup_before_import',JSON.stringify(state));}catch(e){}
+    if(mode==='REMPLACER'){
+      state=incoming;
+    }else{
+      const byId=new Map(state.history.map(h=>[h.id,h]));
+      incoming.history.forEach(h=>{if(!byId.has(h.id))byId.set(h.id,h);});
+      state.history=[...byId.values()].sort((a,b)=>new Date(a.date)-new Date(b.date));
+      Object.keys(incoming.repsHistory).forEach(exId=>{
+        const cur=state.repsHistory[exId]||[];
+        const seen=new Set(cur.map(e=>e.date));
+        state.repsHistory[exId]=[...cur,...incoming.repsHistory[exId].filter(e=>!seen.has(e.date))]
+          .sort((a,b)=>new Date(a.date)-new Date(b.date)).slice(-30);
+      });
+      state.earnedBadges=[...new Set([...state.earnedBadges,...incoming.earnedBadges])];
+      state.checkins={...incoming.checkins,...state.checkins};
+      state.xp=Math.max(state.xp,incoming.xp);
+      Object.keys(incoming.progressionStep).forEach(exId=>{
+        state.progressionStep[exId]=Math.max(state.progressionStep[exId]||0,incoming.progressionStep[exId]||0);
+      });
+      state=normalizeState(state);
+    }
+    migrateXpCurve();
+    state.level=getLevelFromXp(state.xp||0);
+    saveState();
+    applyProgressionToSessions();renderProgramme();updateToday();renderChallenge();loadSettings();
+    showToast(mode==='REMPLACER'?'Sauvegarde restaurée ✅':'Historiques fusionnés ✅');
+  };
+  reader.readAsText(file);
 }
 function resetData(){
-  if(confirm('Effacer tout l\'historique ? Action irréversible.')){
-    state.history=[];state.earnedBadges=[];state.repsHistory={};state.checkins={};state.xp=0;state.level=1;state.xpLog=[];state.challenge=null;state.weeklyPenalties={};state.progressionStep={};saveState();updateToday();renderChallenge();applyProgressionToSessions();renderProgramme();
-  }
+  if(!confirm('Effacer tout l\'historique ? Pense d\'abord à exporter une sauvegarde (Réglages → Sauvegarder).'))return;
+  if(!confirm('Dernière confirmation : tout effacer, y compris les anciennes copies locales ?'))return;
+  const name=state.name;
+  try{
+    Object.keys(localStorage).filter(k=>k.startsWith('bodyflow')).forEach(k=>localStorage.removeItem(k));
+  }catch(e){}
+  state=defaultState();state.name=name;state.xpCurveVersion=2;
+  saveState();updateToday();renderChallenge();applyProgressionToSessions();renderProgramme();loadSettings();
+  showToast('Données réinitialisées');
 }
 
 // ============================================================
 // HELPERS
 // ============================================================
 function getNextType(){
-  if(!state.history.length)return'A';
-  return state.history[state.history.length-1].type==='A'?'B':'A';
+  const lastStrength=[...state.history].reverse().find(h=>h.type==='A'||h.type==='B');
+  if(!lastStrength)return'A';
+  if(lastStrength.partial)return lastStrength.type;
+  return lastStrength.type==='A'?'B':'A';
 }
 function getNextTrainingDay(){
   const now=new Date();
   const DN=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
-  for(let i=1;i<=7;i++){
+  const last=[...state.history].reverse().find(h=>h.type==='A'||h.type==='B');
+  const recent=last&&(now-new Date(last.date))<36*3600*1000;
+  for(let i=recent?2:1;i<=8;i++){
     const d=new Date(now);d.setDate(now.getDate()+i);
     if(state.trainingDays.includes(d.getDay()))return{label:`${DN[d.getDay()]} ${d.getDate()}`,day:d};
   }
@@ -2139,14 +2704,19 @@ function getNextTrainingDay(){
 }
 function computeStreak(){
   if(!state.history.length)return 0;
-  const weeks=new Set(state.history.map(h=>getWeekKey(new Date(h.date))));
-  const sorted=Array.from(weeks).sort().reverse();
+  const weeks=new Set(state.history.map(h=>recordWeekKey(h)));
+  // Semaine courante « en attente » : le lundi avant la séance, le
+  // streak des semaines tenues ne retombe pas à 0. Il ne casse que
+  // si une semaine entière s'est écoulée sans aucune entrée.
+  const refAt=off=>{const r=new Date();r.setHours(12,0,0,0);r.setDate(r.getDate()-off*7);return getWeekKey(r);};
+  let start=0;
+  if(!weeks.has(refAt(0))){
+    if(!weeks.has(refAt(1)))return 0;
+    start=1;
+  }
   let streak=0;
-  for(let i=0;i<sorted.length;i++){
-    // Build reference date at local noon to avoid UTC boundary issues
-    const ref=new Date();ref.setHours(12,0,0,0);
-    ref.setDate(ref.getDate()-i*7);
-    if(sorted[i]===getWeekKey(ref))streak++;else break;
+  for(let i=start;;i++){
+    if(weeks.has(refAt(i)))streak++;else break;
   }
   return streak;
 }
@@ -2171,93 +2741,55 @@ function darken(hex,amt){
 function dismissInstall(){document.getElementById('install-banner').classList.remove('show');localStorage.setItem('bf_nodismiss','1');}
 window.addEventListener('beforeinstallprompt',e=>{
   e.preventDefault();deferredPrompt=e;
-  if(!localStorage.getItem('bf_nodismiss'))document.getElementById('install-banner').classList.add('show');
+  if(!localStorage.getItem('bf_nodismiss')&&state.history.some(h=>h.type==='A'||h.type==='B'))document.getElementById('install-banner').classList.add('show');
 });
 
 // ============================================================
-
-// ============================================================
-// MALUS SEMAINE — vérifié au lancement de l'app
-// ============================================================
-function checkWeeklyPenalty(){
-  // Build key for LAST week (not current)
-  const now = new Date();
-  now.setHours(12,0,0,0);
-  const lastWeekDate = new Date(now);
-  lastWeekDate.setDate(now.getDate() - 7);
-  const lastWeekKey = getWeekKey(lastWeekDate);
-
-  // Don't apply twice for same week
-  if(!state.weeklyPenalties) state.weeklyPenalties = {};
-  if(state.weeklyPenalties[lastWeekKey]) return;
-
-  // Need at least one full week of usage before applying penalties
-  // (don't penalize the very first week)
-  const firstSessionDate = state.history.length > 0 ? new Date(state.history[0].date) : null;
-  if(!firstSessionDate) return;
-  const firstWeekKey = getWeekKey(firstSessionDate);
-  if(firstWeekKey === lastWeekKey) return; // first week ever — no penalty
-
-  // Count completed (non-partial) sessions last week
-  const sessionsLastWeek = state.history.filter(h => {
-    return getWeekKey(new Date(h.date)) === lastWeekKey && !h.partial;
-  }).length;
-
-  const target = 3; // required sessions per week
-  const missed = Math.max(0, target - sessionsLastWeek);
-
-  if(missed === 0){
-    // Perfect week — mark as checked, no penalty
-    state.weeklyPenalties[lastWeekKey] = true;
-    saveState();
-    return;
-  }
-
-  // Apply penalty: -30 XP per missed session, max -90 XP
-  const penalty = missed * 30;
-  penalizeXp(penalty);
-  state.weeklyPenalties[lastWeekKey] = true;
-  saveState();
-
-  // Show toast with context
-  const msg = sessionsLastWeek === 0
-    ? `Semaine passée : aucune séance — -${penalty} XP 😬`
-    : `Semaine passée : ${sessionsLastWeek}/3 séances — -${penalty} XP`;
-  setTimeout(() => showToast(msg), 1500); // delay so app loads first
-}
 
 // INIT
 // ============================================================
 
 // Enregistrement Service Worker
-if('serviceWorker'in navigator&&location.hostname==='nachboris.github.io'){
-  navigator.serviceWorker.register('/BODYFLOW/sw.js')
+if('serviceWorker'in navigator&&['nachboris.github.io','localhost','127.0.0.1'].includes(location.hostname)){
+  navigator.serviceWorker.register(location.hostname==='nachboris.github.io'?'/BODYFLOW/sw.js':'./sw.js')
     .then(reg=>{
       console.log('BodyFlow SW enregistré',reg.scope);
       // Re-planifie les alarmes via SW dès qu'il est actif
-      if(state.notifications){
-        reg.addEventListener('updatefound',()=>scheduleAlarms());
-        scheduleAlarms();
-      }
+      reg.update().catch(()=>{});
+      reg.addEventListener('updatefound',()=>{
+        const nw=reg.installing;
+        if(nw)nw.addEventListener('statechange',()=>{
+          if(nw.state==='installed'&&navigator.serviceWorker.controller&&!ws.active)
+            showToast('Nouvelle version prête — recharge l\'app pour l\'appliquer 🔄');
+        });
+      });
+      if(state.notifications)scheduleAlarms();
     })
     .catch(err=>console.warn('SW non enregistré :',err));
 }
 
 loadState();
-// Migrate
+migrateXpCurve();
 state.level = getLevelFromXp(state.xp || 0);
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 if(!state.weeklyPenalties) state.weeklyPenalties = {};
 if(!state.progressionStep) state.progressionStep = {};
 if(!state.xpLog) state.xpLog = [];
-checkWeeklyPenalty();
+// Migration rythme réel : un défi en cours hérité de l'ancien
+// objectif 3/semaine suit l'objectif hebdomadaire réglable.
+if(state.challenge&&!state.challenge.completed&&!state.challenge.failed&&state.challenge.weeklyTarget!==getWeeklyGoal()){
+  state.challenge.weeklyTarget=getWeeklyGoal();
+  saveState();
+}
 applyProgressionToSessions();
 renderProgramme();
 updateToday();
+checkChallenge(); // un défi expiré ne doit pas s'afficher actif
 renderChallenge();
 if(state.notifications)scheduleAlarms();
 setTimeout(()=>{
   const standalone=window.navigator.standalone||window.matchMedia('(display-mode: standalone)').matches;
-  if(!standalone&&!localStorage.getItem('bf_nodismiss')&&!deferredPrompt)
+  if(!standalone&&!localStorage.getItem('bf_nodismiss')&&!deferredPrompt&&state.history.some(h=>h.type==='A'||h.type==='B'))
     document.getElementById('install-banner').classList.add('show');
 },4000);
 </script>
