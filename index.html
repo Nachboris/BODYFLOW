@@ -860,7 +860,7 @@ input[type=time]{font-variant-numeric:tabular-nums}
  <input type="file" id="import-file" accept="application/json,.json" style="display:none" onchange="importDataFile(this)">
  <div class="settings-row" onclick="resetData()"><div class="s-left"><div class="s-icon" style="background:#FEF2F2"></div><div><div class="s-label">Réinitialiser</div><div class="s-sub">Effacer tout l'historique</div></div></div><span class="s-arrow">→</span></div>
  </div>
- <div style="text-align:center;color:var(--muted);font-size:12px;padding:20px 0">BodyFlow v1.19 · Pour Boris </div>
+ <div style="text-align:center;color:var(--muted);font-size:12px;padding:20px 0">BodyFlow v1.20 · Pour Boris </div>
 </div>
 
 <!-- NAV -->
@@ -924,7 +924,7 @@ input[type=time]{font-variant-numeric:tabular-nums}
 // threshold = seuil déclencheur "prêt à progresser"
 const SESSIONS = {
  A:{type:'A',name:'Full Body Push/Fessiers',color:'#1E7A4A',exercises:[
- {id:'a1',name:'Jumping jacks',exType:'cardio',sets:3,repsTarget:40,restSecs:30,
+ {id:'a1',name:'Jumping jacks',exType:'timed',sets:3,repsTarget:45,restSecs:30,
  why:'Échauffement cardio complet en 3 min, zéro équipement, zéro préparation. Active la circulation, chauffe les articulations des chevilles aux épaules, et monte la fréquence cardiaque progressivement avant l\'effort musculaire. Idéal pour préparer le corps sans risque.',
  technique:[
  'Pieds joints, bras le long du corps — position de départ neutre',
@@ -933,7 +933,7 @@ const SESSIONS = {
  'Rythme régulier et contrôlé — pas le plus vite possible, cherche la constance',
  'Respiration nasale si possible : inspire 2 temps, expire 2 temps'
  ],
- progression:'3×40 → 3×50 → 3×60. Alternative : remplace par 3×1 min de corde à sauter si tu veux + d\'intensité.',
+ progression:'3×45 s → 3×60 s. Au temps, pas au comptage : lance le chrono et tiens le rythme. Alternative : corde à sauter, même format.',
  threshold:null,alts:[{name:'Corde à sauter',diff:' Plus intense',desc:'3×1 min. Même cardio, meilleure coordination. Idéal pour progresser vers le HIIT.'},{name:'Marche genoux hauts',diff:' Plus facile',desc:'Genoux qui montent jusqu\'à la hanche. Parfait si tu es fatigué ou en récupération.'}]},
  {id:'a2',name:'Squat poids du corps',exType:'reps',sets:3,repsTarget:10,restSecs:60,
  why:'Le mouvement fonctionnel le plus important : s\'asseoir et se lever. Renforce quadriceps, fessiers, ischio-jambiers et mollets en une seule répétition. Améliore la mobilité de hanche et la stabilité des genoux. Base de tout programme de force.',
@@ -1010,7 +1010,7 @@ const SESSIONS = {
  elasticVariant:{band:'gray',usage:'Bande MKAS grise (medium, 25-40 lbs) — bande simple, pas pliée en deux. Place le milieu de la bande sous tes deux pieds, pieds à largeur de bassin. Saisis une extrémité dans chaque main. La tension commence dès que tu tiens les extrémités : plus tu descends, plus la bande se tend, ce qui crée une résistance progressive. Commence avec la grise — si trop facile après 3 séances, passe à la dark gray. Ne croise pas la bande sous les pieds : garde-la droite pour éviter de la stresser en torsion.',tip:'Vérifie que la bande est bien centrée sous tes pieds avant chaque série — elle ne doit pas glisser vers les orteils ou le talon.'}}
  ]},
  B:{type:'B',name:'Full Body Pull/Postural + Tirage',color:'#1A5FAB',exercises:[
- {id:'b1',name:'Jumping jacks',exType:'cardio',sets:3,repsTarget:40,restSecs:30,
+ {id:'b1',name:'Jumping jacks',exType:'timed',sets:3,repsTarget:45,restSecs:30,
  why:'Même logique que la séance A : activation cardio complète en 3 min sans préparation. Chauffe les épaules et les hanches qui vont être sollicitées dans les exercices de tirage et unilatéraux qui suivent.',
  technique:[
  'Pieds joints, bras le long du corps — position de départ neutre',
@@ -1792,7 +1792,7 @@ function renderExercises(sess){
  // Timer buttons: repos + exercise timer if timed/cardio
  const isTimedEx=ex.exType==='timed';
  const timerBtns=`
- ${isTimedEx?`<button class="btn-timer exercise-timer" onclick="startTimer(${ex.repsTarget},'${ex.name.substring(0,15)}','exercise')"> Tenir ${ex.repsTarget}s</button>`:''}
+ ${isTimedEx?`<button class="btn-timer exercise-timer" onclick="startTimer(${ex.repsTarget},'${ex.name.substring(0,15)}','exercise')"> Chrono ${ex.repsTarget} s</button>`:''}
  <button class="btn-timer" onclick="startTimer(${ex.restSecs},'${ex.name.substring(0,15)}','rest')"> Repos ${ex.restSecs}s</button>
  <button class="btn-info" onclick="toggleDetail('${ex.id}')"></button>
  `;
@@ -1809,7 +1809,7 @@ function renderExercises(sess){
 
  const easyAlt=(ex.alts||[]).find(a=>/facile/i.test(a.diff||''))||(ex.alts||[])[0];
  const bandLabels={'gray':'grise','dark-gray':'gris foncé','black':'noire'};
- const practical=`<div class="ex-detail-section"><div class="ex-detail-title"> En pratique</div><div class="ex-detail-content">${ex.elasticVariant?`Bande ${bandLabels[ex.elasticVariant.band]||ex.elasticVariant.band} — ${ex.elasticVariant.usage}<br>`:''}${easyAlt?`<strong>Alternative facile :</strong> ${easyAlt.name} — ${easyAlt.desc}<br>`:''}${ex.videoLink?`<a href="${ex.videoLink}" target="_blank" rel="noopener"> Voir le mouvement</a>`:''}</div></div>`;
+ const practical=`<div class="ex-detail-section"><div class="ex-detail-title"> En pratique</div><div class="ex-detail-content">${ex.elasticVariant?`<strong>Installation de la bande ${bandLabels[ex.elasticVariant.band]||ex.elasticVariant.band}, pas à pas :</strong><br>1. ${ex.elasticVariant.usage}<br>2. <strong>Bande trop grande ?</strong> Plie-la en deux pour former une boucle plus courte, puis installe-la exactement comme ci-dessus : pliée, elle est aussi plus résistante, donc commence doucement. Autre option : enroule un tour autour de chaque main (ou de chaque cuisse) pour raccourcir sans plier.<br>3. <strong>Test avant la série :</strong> tu dois sentir une tension légère dès la position de départ, sans douleur ni pincement. Aucune tension = raccourcis encore. Impossible de finir le mouvement proprement = déplie ou prends plus léger.<br>`:''}${easyAlt?`<strong>Alternative facile :</strong> ${easyAlt.name} — ${easyAlt.desc}<br>`:''}${ex.videoLink?`<a href="${ex.videoLink}" target="_blank" rel="noopener"> Voir le mouvement</a>`:''}</div></div>`;
  const div=document.createElement('div');
  div.className='exercise-item';
  div.id='ex-'+ex.id;
@@ -1836,7 +1836,7 @@ function renderExercises(sess){
  <div class="ex-detail-section"><div class="ex-detail-title"> Pourquoi</div><div class="ex-detail-content">${ex.why}</div></div>
  <div class="ex-detail-section"><div class="ex-detail-title"> Technique</div><div class="ex-detail-content"><ul>${ex.technique.map(t=>`<li>${t}</li>`).join('')}</ul></div></div>
  <div class="ex-detail-section"><div class="ex-detail-title"> Progression</div><div class="ex-detail-content">${exChain?exChain.map(x=>x.label).join(' → '):ex.progression}</div></div>
- <button class="btn btn-g" style="margin-top:12px;width:100%;justify-content:center" onclick="toggleComplete('${ex.id}')"> Exercice terminé</button>
+ <button class="btn btn-g" id="done-btn-${ex.id}" style="margin-top:12px;width:100%;justify-content:center" onclick="toggleComplete('${ex.id}')">Valider cet exercice</button>
  </div>`;
  list.appendChild(div);
  });
@@ -1852,11 +1852,13 @@ function toggleComplete(id){
  document.getElementById('check-'+id).textContent='';
  document.getElementById('check-'+id).setAttribute('aria-pressed','true');
  document.getElementById('detail-'+id).classList.remove('open');
+ const db=document.getElementById('done-btn-'+id);if(db)db.textContent='Exercice validé — toucher pour annuler';
  }else{
  ws.completed=ws.completed.filter(x=>x!==id);
  document.getElementById('ex-'+id).classList.remove('done');
  document.getElementById('check-'+id).textContent='';
  document.getElementById('check-'+id).setAttribute('aria-pressed','false');
+ const db=document.getElementById('done-btn-'+id);if(db)db.textContent='Valider cet exercice';
  }
  updateWP();
  saveDraft();
@@ -1876,7 +1878,7 @@ function updateWP(){
  if(done===total){
  btn.className='btn btn-full complete';btn.textContent=' Terminer la séance';partial.style.display='none';
  }else if(done>=1){
- btn.className='btn btn-full partial';btn.textContent=done<3?` Enregistrer ce début (${done}/${total})`:` Terminer en partiel (${done}/${total})`;partial.style.display='block';
+ btn.className='btn btn-full partial';btn.textContent=`Arrêter et enregistrer en partiel (${done}/${total})`;partial.style.display='block';
  }else{
  btn.className='btn btn-full locked';btn.textContent=` Terminer (${done}/${total} faits)`;partial.style.display='none';
  }
@@ -2254,6 +2256,11 @@ function launchChallenge(){
 
 function finishWorkout(){
  if(!ws.active||ws.completed.length<1)return;
+ const totalEx=SESSIONS[ws.type].exercises.length;
+ if(ws.completed.length<totalEx){
+   const ok=confirm('Enregistrer une séance partielle ('+ws.completed.length+'/'+totalEx+' exercices) ?\n\nElle sera sauvegardée telle quelle et ne comptera pas dans ton objectif de la semaine.\n\nAnnuler = continuer la séance.');
+   if(!ok)return;
+ }
  ws.active=false; // anti double-tap : un seul enregistrement
  const sess=SESSIONS[ws.type];
 
